@@ -42,7 +42,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href as Route}
-              className="transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+              className="whitespace-nowrap transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
             >
               {item.label}
             </Link>

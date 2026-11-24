@@ -252,7 +252,7 @@ export default function DrivewayCostPage() {
               <Link href="/tar-and-chip-driveway-cost-calculator" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
                 <Layers3 className="h-5 w-5 text-amber-600" />
                 <p className="mt-3 text-base font-medium text-zinc-950">Tar and chip cost</p>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare chip seal ($2–$5/sq ft benchmark) with paved options.</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare chip seal ($2–$5/sq ft published estimate) with paved options.</p>
               </Link>
             </div>
           </section>

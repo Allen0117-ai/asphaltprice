@@ -83,7 +83,7 @@ const config: CalculatorLandingPageConfig = {
   exampleRows: [
     { label: "Small 1-car drive (30 m² @ 50 mm)", scope: "~3.7 metric tonnes (incl. 7% waste)", estimate: "Ask your local supplier about part-load delivery charges." },
     { label: "Standard 2-car drive (60 m² @ 65 mm)", scope: "~9.7 metric tonnes (incl. 7% waste)", estimate: "Enter your local £/€ per-tonne quote above for material cost." },
-    { label: "Large drive (100 m² @ 75 mm)", scope: "~18.7 metric tonnes (incl. 7% waste)", estimate: "Confirm binder + surface course layers and MOT Type 1 sub-base." }
+    { label: "Large drive (100 m² @ 75 mm)", scope: "~18.6 metric tonnes (incl. 7% waste)", estimate: "Confirm binder + surface course layers and MOT Type 1 sub-base." }
   ],
   quoteChecks: [
     "Confirm whether the quote uses tonnes, square metres, or a full job total.",

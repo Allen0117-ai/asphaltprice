@@ -16,7 +16,7 @@ import { siteConfig } from "@/lib/site";
 const path = "/tar-and-chip-driveway-cost-calculator";
 
 const pageDescription =
-  "Estimate 2026 tar and chip (chip seal) driveway cost: $2–$5/sq ft published install benchmark, $1–$3/sq ft resurfacing, plus editable square-foot calculator.";
+  "Estimate 2026 tar and chip (chip seal) driveway cost: $2–$5/sq ft published install estimate, $1–$3/sq ft resurfacing, plus editable square-foot calculator.";
 
 export const metadata = buildMetadata({
   title: "Tar & Chip Driveway Cost Calculator (2026): $2–$5/Sq Ft",

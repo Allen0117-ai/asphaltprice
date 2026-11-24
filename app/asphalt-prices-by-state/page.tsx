@@ -29,7 +29,7 @@ export const metadata = buildMetadata({
 
 const quickNav = [
   { label: "2026 price table", href: "#regional-table" },
-  { label: "Local estimator", href: "#calculator" },
+  { label: "Local estimator", href: "#local-estimator" },
   { label: "Published cards", href: "#price-examples" },
   { label: "State groups", href: "#state-bands" },
   { label: "Why prices vary", href: "#why-vary" },
@@ -293,7 +293,7 @@ export default function AsphaltPricesByStatePage() {
             </p>
           </section>
 
-          <section id="calculator" className="scroll-mt-44 space-y-4">
+          <section id="local-estimator" className="scroll-mt-44 space-y-4">
             <div className="max-w-3xl space-y-2">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
                 <Calculator className="h-4 w-4" />
@@ -465,7 +465,7 @@ Requested scope: [plant pickup / delivered material / turnkey installation]
 Preferred timing: [date or flexible]
 
 Please itemize the mix and material price per ton, minimum load, delivery and fuel fees, and tax. For installation, please specify removal, base repair, grading, drainage, and cleanup. How long is the quote valid?`}</div>
-                  <a href="#calculator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
+                  <a href="#local-estimator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                     Calculate your tons first <ArrowRight className="h-4 w-4" />
                   </a>
                 </CardContent>

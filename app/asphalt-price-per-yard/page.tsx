@@ -17,7 +17,7 @@ import { siteConfig } from "@/lib/site";
 const path = "/asphalt-price-per-yard";
 
 const pageDescription =
-  "Convert asphalt price per cubic yard to tons: 1 yd³ weighs ~2 short tons (~$180–$280 material planning range). Includes interactive yard-to-ton converter.";
+  "Convert asphalt price per cubic yard to tons: 1 yd³ weighs ~1.96 short tons (~$176–$274 material planning range). Includes interactive yard-to-ton converter.";
 
 export const metadata = buildMetadata({
   title: "Asphalt Price Per Yard (2026): Cubic Yard to Ton Guide",

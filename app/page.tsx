@@ -199,7 +199,7 @@ const relatedCalculatorFeatureItems = [
   {
     href: "/tar-and-chip-driveway-cost-calculator" as Route,
     title: "Tar and chip cost calculator",
-    text: "Estimate chip-seal driveways ($2–$5/sq ft benchmark) by area and coats.",
+    text: "Estimate chip-seal driveways ($2–$5/sq ft published estimate) by area and coats.",
     iconName: "Layers3" as const
   },
   {
