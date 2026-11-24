@@ -9,15 +9,15 @@ import { FaqAccordion } from "@/components/content/faq-accordion";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Card, CardContent } from "@/components/ui/card";
-import { articleSchema, buildMetadata, breadcrumbSchema, webPageSchema } from "@/lib/seo";
+import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
 
 const path = "/asphalt-driveway-thickness";
 
 const pageDescription =
-  "Learn how thick an asphalt driveway should be, what affects compacted thickness, and how to plan a driveway quote around base, soil, drainage, and vehicle load.";
+  "How thick should an asphalt driveway be? Compare 2\", 3\", and 4\" compacted asphalt depths, aggregate base layers, truck loads, and tonnage impact on cost.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Driveway Thickness Guide | Plan the Right Depth",
+  title: "Asphalt Driveway Thickness Guide (2026): 2\", 3\" or 4\"?",
   description: pageDescription,
   path
 });
@@ -82,8 +82,9 @@ export default function AsphaltDrivewayThicknessPage() {
       <StructuredData
         data={[
           breadcrumbSchema(breadcrumbs),
-          articleSchema({ name: "Asphalt Driveway Thickness Guide", description: pageDescription, path }),
-          webPageSchema({ name: "Asphalt Driveway Thickness Guide", description: pageDescription, path })
+          articleSchema({ name: "Asphalt Driveway Thickness Guide (2026)", description: pageDescription, path }),
+          webPageSchema({ name: "Asphalt Driveway Thickness Guide (2026)", description: pageDescription, path }),
+          faqSchema(faqs)
         ]}
       />
 
@@ -198,7 +199,10 @@ export default function AsphaltDrivewayThicknessPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/asphalt-tonnage-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Estimate asphalt tonnage</Link>
+              <Link href="/asphalt-cost-per-square-foot" className="text-sm font-medium text-amber-800 underline underline-offset-4">Compare 2&quot;–4&quot; cost per sq ft</Link>
               <Link href="/asphalt-driveway-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Estimate driveway cost</Link>
+              <Link href="/asphalt-driveway-resurfacing-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Price a 1.5&quot;–2&quot; overlay</Link>
+              <Link href="/asphalt-driveway-replacement-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Price full replacement</Link>
               <Link href="/asphalt-contractor-guide" className="text-sm font-medium text-amber-800 underline underline-offset-4">Compare contractor quotes</Link>
             </div>
           </section>

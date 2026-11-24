@@ -1,9 +1,11 @@
 import Link from "next/link";
+import type { Route } from "next";
 
 import { ArrowRight, BookOpen, Scale, SplitSquareHorizontal } from "lucide-react";
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
@@ -13,10 +15,10 @@ import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Asphalt vs concrete driveway cost calculator. Compare material, installed price, lifespan, and maintenance tradeoffs with one set of measurements.";
+  "Compare 2026 asphalt vs. concrete driveway costs: see installed price ranges, concrete ($7–$14/sq ft) vs. asphalt, lifespan, sealing, and climate tradeoffs.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt vs Concrete Driveway Cost Calculator",
+  title: "Asphalt vs Concrete Driveway Cost (2026): Side-by-Side",
   description: pageDescription,
   path: "/asphalt-vs-concrete-driveway-cost-calculator"
 });
@@ -182,6 +184,19 @@ export default function AsphaltVsConcretePage() {
           </div>
 
           <ContentCredentials path="/asphalt-vs-concrete-driveway-cost-calculator" />
+
+          <DirectAnswer question="Is an asphalt driveway cheaper than concrete in 2026?">
+            <p>
+              Usually yes upfront. On a <strong className="font-semibold text-zinc-950">900 sq ft residential driveway</strong>,
+              our 2026 U.S. national planning bands put 3-inch hot-mix asphalt around{" "}
+              <strong className="font-semibold text-zinc-950">$2,440–$3,840 installed surface</strong> (before heavy base
+              or tear-out work), compared with{" "}
+              <strong className="font-semibold text-zinc-950">$6,300–$12,600 ($7–$14/sq ft)</strong> for poured concrete.
+              Asphalt cures faster and handles freeze-thaw cycles flexibly, while concrete offers a lighter rigid finish
+              and does not need periodic sealcoating. Enter your exact dimensions and region below to compare both
+              options plus gravel.
+            </p>
+          </DirectAnswer>
 
           <AsphaltCalculator mode="comparison" defaultValues={{ areaSqFt: 900, thicknessInches: 3, wastePercent: 7, region: "national" }} />
 
@@ -381,7 +396,7 @@ export default function AsphaltVsConcretePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <a key={item.href} href={item.href}>
+                <Link key={item.href} href={item.href as Route}>
                   <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
                     <CardContent className="space-y-3">
                       <p className="text-base font-medium text-zinc-950">{item.title}</p>
@@ -392,7 +407,7 @@ export default function AsphaltVsConcretePage() {
                       </span>
                     </CardContent>
                   </Card>
-                </a>
+                </Link>
               ))}
             </div>
           </section>

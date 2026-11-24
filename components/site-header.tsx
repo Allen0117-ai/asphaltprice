@@ -7,11 +7,11 @@ import { siteConfig } from "@/lib/site";
 
 const primaryNavItems = [
   { href: "/#calculator", label: "Calculator" },
-  { href: "/asphalt-cost-calculator", label: "Cost calculator" },
+  { href: "/asphalt-prices-by-state", label: "Price per ton" },
+  { href: "/asphalt-millings-calculator", label: "Millings" },
   { href: "/asphalt-driveway-cost-calculator", label: "Driveway cost" },
   { href: "/asphalt-tonnage-calculator", label: "Tonnage" },
-  { href: "/asphalt-prices-by-state", label: "State pricing" },
-  { href: "/how-much-asphalt-do-i-need", label: "How much asphalt" }
+  { href: "/asphalt-cost-guide", label: "Cost guide" }
 ] as const;
 
 export function SiteHeader() {
@@ -42,7 +42,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href as Route}
-              className="transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+              className="whitespace-nowrap transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
             >
               {item.label}
             </Link>

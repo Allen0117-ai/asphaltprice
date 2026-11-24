@@ -4,6 +4,7 @@ import { ArrowRight, Home, Layers3, Scale } from "lucide-react";
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
@@ -13,10 +14,10 @@ import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Driveway cost calculator comparing asphalt, concrete, and gravel installed price ranges. Free tool with U.S. regional pricing and planning notes.";
+  "Compare 2026 driveway costs side by side: gravel ($2–$5/sq ft), asphalt, and concrete ($7–$14/sq ft) planning ranges using one set of driveway measurements.";
 
 export const metadata = buildMetadata({
-  title: "Driveway Cost Calculator | Asphalt, Concrete & Gravel",
+  title: "Driveway Cost Calculator (2026): Asphalt, Concrete, Gravel",
   description: pageDescription,
   path: "/driveway-cost-calculator"
 });
@@ -131,6 +132,19 @@ export default function DrivewayCostPage() {
 
           <ContentCredentials path="/driveway-cost-calculator" />
 
+          <DirectAnswer question="How much does a new driveway cost across gravel, asphalt, and concrete in 2026?">
+            <p>
+              In 2026 U.S. national planning ranges for an{" "}
+              <strong className="font-semibold text-zinc-950">800 sq ft two-car driveway</strong>, gravel is typically
+              lowest upfront at <strong className="font-semibold text-zinc-950">$2–$5/sq ft ($1,600–$4,000)</strong>,
+              3-inch hot-mix asphalt sits in the middle at roughly{" "}
+              <strong className="font-semibold text-zinc-950">$2.70–$4.25/sq ft ($2,170–$3,410 surface installed)</strong>{" "}
+              before heavy base rebuilds or tear-out, and poured concrete runs higher at{" "}
+              <strong className="font-semibold text-zinc-950">$7–$14/sq ft ($5,600–$11,200)</strong>. Enter your
+              dimensions and region below to compare all three on the exact same footprint.
+            </p>
+          </DirectAnswer>
+
           <StickySectionNav sections={quickNavSections} className="mt-2" />
 
           <div id="calculator" className="scroll-mt-24">
@@ -219,21 +233,26 @@ export default function DrivewayCostPage() {
           </section>
 
           <section id="related-tools" className="scroll-mt-24 border-y border-zinc-200 bg-zinc-50 px-4 py-8">
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <Link href="/asphalt-driveway-cost-calculator" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
                 <Layers3 className="h-5 w-5 text-amber-600" />
                 <p className="mt-3 text-base font-medium text-zinc-950">Asphalt driveway cost</p>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">Focus only on asphalt driveway pricing.</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">Focus on blacktop tonnage, thickness, and installed ranges.</p>
               </Link>
               <Link href="/asphalt-vs-concrete-driveway-cost-calculator" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
                 <Layers3 className="h-5 w-5 text-amber-600" />
                 <p className="mt-3 text-base font-medium text-zinc-950">Asphalt vs concrete</p>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare the two common paved driveway choices.</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare upfront price, climate durability, and maintenance.</p>
               </Link>
-              <Link href="/asphalt-prices-by-state" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
+              <Link href="/asphalt-driveway-cost-by-state" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
                 <Layers3 className="h-5 w-5 text-amber-600" />
-                <p className="mt-3 text-base font-medium text-zinc-950">Prices by state</p>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">Use broad regional price bands as a market check.</p>
+                <p className="mt-3 text-base font-medium text-zinc-950">Driveway cost by state</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare 2026 installed driveway budgets across U.S. regions.</p>
+              </Link>
+              <Link href="/tar-and-chip-driveway-cost-calculator" className="rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
+                <Layers3 className="h-5 w-5 text-amber-600" />
+                <p className="mt-3 text-base font-medium text-zinc-950">Tar and chip cost</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">Compare chip seal ($2–$5/sq ft published estimate) with paved options.</p>
               </Link>
             </div>
           </section>

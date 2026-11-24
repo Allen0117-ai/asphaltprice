@@ -5,32 +5,34 @@ import { siteConfig } from "@/lib/site";
 
 const toolLinks = [
   { href: "/asphalt-cost-calculator", label: "Asphalt cost calculator" },
-  { href: "/asphalt-driveway-cost-calculator", label: "Driveway cost" },
-  { href: "/asphalt-driveway-replacement-cost-calculator", label: "Replacement cost" },
-  { href: "/asphalt-driveway-resurfacing-cost-calculator", label: "Resurfacing cost" },
-  { href: "/driveway-sealing-cost-calculator", label: "Driveway sealing" },
-  { href: "/asphalt-millings-calculator", label: "Asphalt millings" },
-  { href: "/asphalt-tonnage-calculator", label: "Tonnage" },
-  { href: "/asphalt-paving-cost-calculator", label: "Paving cost" },
+  { href: "/asphalt-driveway-cost-calculator", label: "Asphalt driveway cost" },
+  { href: "/driveway-cost-calculator", label: "Driveway cost comparison" },
+  { href: "/asphalt-driveway-replacement-cost-calculator", label: "Driveway replacement cost" },
+  { href: "/asphalt-driveway-resurfacing-cost-calculator", label: "Driveway resurfacing cost" },
+  { href: "/driveway-sealing-cost-calculator", label: "Driveway sealing cost" },
+  { href: "/asphalt-millings-calculator", label: "Asphalt millings calculator" },
+  { href: "/asphalt-tonnage-calculator", label: "Asphalt tonnage calculator" },
+  { href: "/asphalt-paving-cost-calculator", label: "Asphalt paving cost" },
   { href: "/asphalt-road-cost-calculator", label: "Private road cost" },
-  { href: "/parking-lot-paving-cost-calculator", label: "Parking lot cost" },
-  { href: "/blacktop-cost-per-ton", label: "Blacktop per ton" },
+  { href: "/parking-lot-paving-cost-calculator", label: "Parking lot paving cost" },
+  { href: "/blacktop-cost-per-ton", label: "Blacktop cost per ton" },
   { href: "/tarmac-calculator", label: "Tarmac calculator" },
-  { href: "/tarmac-driveway-cost-calculator", label: "Tarmac cost" },
+  { href: "/tarmac-driveway-cost-calculator", label: "Tarmac driveway cost" },
   { href: "/asphalt-vs-concrete-driveway-cost-calculator", label: "Asphalt vs concrete" }
 ] as const;
 
 const guideLinks = [
-  { href: "/asphalt-cost-guide", label: "Cost guide" },
-  { href: "/asphalt-driveway-thickness", label: "Driveway thickness" },
-  { href: "/asphalt-millings-vs-gravel", label: "Millings vs gravel" },
-  { href: "/asphalt-cost-per-square-foot", label: "Cost per sq ft" },
-  { href: "/hot-mix-asphalt-cost-per-ton", label: "Hot mix per ton" },
-  { href: "/asphalt-prices-by-state", label: "Price per ton near me" },
+  { href: "/asphalt-prices-by-state", label: "Asphalt price per ton by state" },
   { href: "/asphalt-driveway-cost-by-state", label: "Driveway cost by state" },
+  { href: "/hot-mix-asphalt-cost-per-ton", label: "Hot mix asphalt per ton" },
+  { href: "/asphalt-price-per-yard", label: "Asphalt price per yard" },
+  { href: "/asphalt-cost-per-square-foot", label: "Asphalt cost per sq ft" },
+  { href: "/asphalt-cost-guide", label: "Asphalt cost guide" },
+  { href: "/asphalt-driveway-thickness", label: "Driveway thickness guide" },
+  { href: "/asphalt-millings-vs-gravel", label: "Millings vs gravel" },
   { href: "/tar-and-chip-driveway-cost-calculator", label: "Tar and chip cost" },
-  { href: "/how-much-asphalt-do-i-need", label: "How much asphalt" },
-  { href: "/asphalt-contractor-guide", label: "Contractor guide" }
+  { href: "/how-much-asphalt-do-i-need", label: "How much asphalt do I need?" },
+  { href: "/asphalt-contractor-guide", label: "Contractor quote guide" }
 ] as const;
 
 const footerLinks = [

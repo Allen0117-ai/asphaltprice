@@ -10,6 +10,7 @@
 ## Core calculators
 - [Asphalt Cost Calculator](https://www.asphaltprice.com/asphalt-cost-calculator): General material and installed-cost planning for multiple asphalt project types.
 - [Asphalt Driveway Cost Calculator](https://www.asphaltprice.com/asphalt-driveway-cost-calculator): Residential driveway quantity, material, and installed-cost planning.
+- [Driveway Cost Calculator](https://www.asphaltprice.com/driveway-cost-calculator): Side-by-side 2026 budget comparison for gravel, asphalt, and concrete driveways.
 - [Asphalt Driveway Replacement Cost Calculator](https://www.asphaltprice.com/asphalt-driveway-replacement-cost-calculator): Separate removal, base repair, and new paving into one editable-rate estimate.
 - [Asphalt Driveway Resurfacing Cost Calculator](https://www.asphaltprice.com/asphalt-driveway-resurfacing-cost-calculator): Estimate preparation, localized repair, and an asphalt overlay.
 - [Driveway Sealing Cost Calculator](https://www.asphaltprice.com/driveway-sealing-cost-calculator): Estimate sealer gallons, preparation, labor, and crack-repair allowance.
@@ -22,9 +23,10 @@
 
 ## Pricing and quote guides
 - [Asphalt Cost Guide](https://www.asphaltprice.com/asphalt-cost-guide): Quantity formula, cost scope, waste, and quote terminology.
-- [Asphalt Prices by State](https://www.asphaltprice.com/asphalt-prices-by-state): Broad editorial U.S. regional bands for early planning; not live state averages.
-- [Hot Mix Asphalt Cost Per Ton](https://www.asphaltprice.com/hot-mix-asphalt-cost-per-ton): Difference between plant-pickup, delivered, and installed pricing.
-- [Asphalt Price Per Yard](https://www.asphaltprice.com/asphalt-price-per-yard): Approximate cubic-yard to ton conversion and its density limitations.
+- [Asphalt Prices by State](https://www.asphaltprice.com/asphalt-prices-by-state): 2026 U.S. regional per-ton planning bands, verified public plant price cards, local estimator, and quote request template.
+- [Asphalt Driveway Cost by State](https://www.asphaltprice.com/asphalt-driveway-cost-by-state): 2026 installed residential driveway budgets (600–1,200 sq ft) across U.S. regions.
+- [Hot Mix Asphalt Cost Per Ton](https://www.asphaltprice.com/hot-mix-asphalt-cost-per-ton): HMA mix types and plant-pickup vs. delivered vs. installed pricing.
+- [Asphalt Price Per Yard](https://www.asphaltprice.com/asphalt-price-per-yard): Interactive cubic-yard to short-ton converter and 2026 material planning table.
 - [Asphalt Contractor Guide](https://www.asphaltprice.com/asphalt-contractor-guide): Compare written bid scope, thickness, base, drainage, cleanup, and warning signs.
 - [Asphalt Driveway Thickness Guide](https://www.asphaltprice.com/asphalt-driveway-thickness): Common residential planning ranges, base considerations, and limits that require local design.
 - [Asphalt Millings vs Gravel](https://www.asphaltprice.com/asphalt-millings-vs-gravel): Compare drainage, compaction, maintenance, and cost inputs for two driveway materials.
@@ -35,7 +37,7 @@
 - Regional price bands are editorial starting assumptions, not live quotes, government price tables, or statistically representative state averages.
 - A current local supplier or contractor rate should replace a default band whenever available.
 - Final price can change because of mix, base repair, drainage, removal, access, minimum load, haul distance, permits, labor, season, tax, and cleanup.
-- Content and sources were last reviewed August 5, 2026.
+- Content and sources were last reviewed November 24, 2026.
 
 ## Primary source context
 - [FHWA asphalt pavement density research](https://www.fhwa.dot.gov/pavement/asphalt/pubs/hif20003.pdf): Explains density and how aggregate and compaction change unit weight.

@@ -2,21 +2,22 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Blacktop cost per ton guide and calculator for material quantity, driveway cost, installed range, and local paving quote checks.";
+  "Calculate blacktop tonnage and 2026 cost per ton ($85–$155 material, $130–$240 installed planning ranges) for residential driveways, patches, and small loads.";
 
 export const metadata = buildMetadata({
-  title: "Blacktop Cost Per Ton | Calculator & Quote Guide",
+  title: "Blacktop Cost Per Ton (2026): Calculator & Load Guide",
   description: pageDescription,
   path: "/blacktop-cost-per-ton"
 });
 
 const config: CalculatorLandingPageConfig = {
-  title: "Blacktop Cost Per Ton",
-  eyebrow: "Blacktop material pricing",
-  description: pageDescription,
-  directAnswerQuestion: "What does blacktop cost per ton include?",
+  title: "Blacktop Cost Per Ton & Load Calculator",
+  eyebrow: "2026 Residential Blacktop Load Estimator",
+  description:
+    "Convert driveway dimensions into blacktop tons and 10–20 ton dump-truck loads, using 2026 U.S. planning bands ($85–$155/ton material, $130–$240/ton installed) or your own plant quote.",
+  directAnswerQuestion: "How much does a ton or truckload of blacktop cost in 2026?",
   directAnswer:
-    "Blacktop cost per ton usually refers to the asphalt mix, not a finished driveway. Multiply the quantity needed by a current local material rate, then add delivery and site work. Before comparing prices, confirm whether each quote is for plant pickup, delivered material, or installation and whether it uses U.S. short tons or metric tonnes.",
+    "Blacktop is residential hot-mix asphalt, so it uses the same 2026 planning ranges: roughly $85–$155 per ton for plant material ($90–$140 national baseline) and $130–$240 per ton installed ($140–$220 national baseline). One ton covers about 83 sq ft at 2 inches or 55 sq ft at 3 inches before waste. A common 15-ton dump truck load covers roughly 825 sq ft at 3 inches (before waste), which fits many standard two-car driveways. Always confirm whether a local blacktop quote covers pickup, delivery, or full installation.",
   path: "/blacktop-cost-per-ton",
   schemaName: "Blacktop Cost Per Ton Calculator",
   calculatorMode: "asphalt",
@@ -80,9 +81,9 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "400 sq ft driveway", scope: "3 in with waste", estimate: "Good for a small-driveway material check." },
-    { label: "800 sq ft driveway", scope: "3 in with waste", estimate: "Common residential estimate size." },
-    { label: "1,200 sq ft pad", scope: "3-4 in with waste", estimate: "Check both per-ton and installed pricing." }
+    { label: "10-ton load (~550 sq ft @ 3\")", scope: "Small 1-car driveway or apron", estimate: "National material planning band: ~$900–$1,400; watch minimum-load delivery fees." },
+    { label: "15-ton load (~825 sq ft @ 3\")", scope: "Standard 2-car residential driveway", estimate: "National material: ~$1,350–$2,100; installed band: ~$2,100–$3,300 before tear-out." },
+    { label: "20-ton tandem load (~1,100 sq ft @ 3\")", scope: "Large driveway or turnaround pad", estimate: "National material: ~$1,800–$2,800; installed band: ~$2,800–$4,400 before base work." }
   ],
   quoteChecks: [
     "Ask whether the quoted blacktop price is plant pickup, delivered, or installed.",

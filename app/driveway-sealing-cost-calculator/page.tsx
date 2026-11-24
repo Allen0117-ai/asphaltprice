@@ -3,10 +3,10 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Driveway sealing cost calculator for estimating sealer gallons, preparation, crack repair, labor, and sealcoating costs with your local rates.";
+  "Calculate 2026 driveway sealcoating cost: estimate sealer gallons for 1–2 coats, surface prep, crack filling, and labor with editable local contractor rates.";
 
 export const metadata = buildMetadata({
-  title: "Driveway Sealing Cost Calculator | Sealcoating",
+  title: "Driveway Sealing Cost Calculator (2026): Gallons & Labor",
   description: pageDescription,
   path: "/driveway-sealing-cost-calculator"
 });
@@ -85,9 +85,9 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "One-car driveway", scope: "About 400-600 sq ft", estimate: "Check minimum service charges and the product coverage label." },
-    { label: "Two-car driveway", scope: "About 700-1,000 sq ft", estimate: "Compare one-coat and two-coat scope using the same preparation work." },
-    { label: "Long or shared drive", scope: "1,200+ sq ft", estimate: "Confirm crack repair, cleaning, and access are all included." }
+    { label: "One-car driveway (500 sq ft)", scope: "2 coats @ ~80 sq ft/gal + 10% waste", estimate: "~13.8 gallons (~3 five-gallon pails); watch minimum contractor service fees." },
+    { label: "Two-car driveway (800 sq ft)", scope: "2 coats @ ~80 sq ft/gal + 10% waste", estimate: "~22 gallons (~5 five-gallon pails); compare 1-coat vs. 2-coat scope." },
+    { label: "Long or shared drive (1,500 sq ft)", scope: "2 coats @ ~80 sq ft/gal + 10% waste", estimate: "~41.3 gallons; verify crack-fill linear footage and oil-spot primer." }
   ],
   quoteChecks: [
     "Ask for the number of sealcoating coats and the product coverage rate used in the quote.",
@@ -102,14 +102,19 @@ const config: CalculatorLandingPageConfig = {
       text: "Plan a new driveway or larger paving project."
     },
     {
-      href: "/asphalt-driveway-replacement-cost-calculator",
-      title: "Driveway replacement cost",
-      text: "Compare sealing with full replacement planning."
-    },
-    {
       href: "/asphalt-driveway-resurfacing-cost-calculator",
       title: "Driveway resurfacing cost",
-      text: "Estimate an overlay when sealing is not enough."
+      text: "Estimate a 1.5\"–2\" overlay when sealing is not enough."
+    },
+    {
+      href: "/asphalt-driveway-replacement-cost-calculator",
+      title: "Driveway replacement cost",
+      text: "Compare sealing with full tear-out replacement planning."
+    },
+    {
+      href: "/asphalt-driveway-thickness",
+      title: "Driveway thickness guide",
+      text: "Check when structural asphalt depth and base repairs are needed."
     }
   ],
   faqs: [
@@ -141,7 +146,7 @@ export default function DrivewaySealingCostCalculatorPage() {
     <CalculatorLandingPage
       config={config}
       calculator={<DrivewaySealingCostCalculator />}
-      includeFaqSchema={false}
+      includeFaqSchema={true}
       showAsphaltFormula={false}
     />
   );

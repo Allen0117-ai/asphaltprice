@@ -9,15 +9,15 @@ import { FaqAccordion } from "@/components/content/faq-accordion";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Card, CardContent } from "@/components/ui/card";
-import { articleSchema, buildMetadata, breadcrumbSchema, webPageSchema } from "@/lib/seo";
+import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
 
 const path = "/asphalt-millings-vs-gravel";
 
 const pageDescription =
-  "Compare asphalt millings vs gravel for driveways and access roads, including cost factors, drainage, maintenance, and how to estimate the material you need.";
+  "Compare asphalt millings (RAP) vs. gravel driveways: upfront cost factors, binding & compaction, water drainage, maintenance, and when each fits your site.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Millings vs Gravel | Cost, Use & Maintenance",
+  title: "Asphalt Millings vs Gravel (2026): Cost, Compaction & Use",
   description: pageDescription,
   path
 });
@@ -96,8 +96,9 @@ export default function AsphaltMillingsVsGravelPage() {
       <StructuredData
         data={[
           breadcrumbSchema(breadcrumbs),
-          articleSchema({ name: "Asphalt Millings vs Gravel", description: pageDescription, path }),
-          webPageSchema({ name: "Asphalt Millings vs Gravel", description: pageDescription, path })
+          articleSchema({ name: "Asphalt Millings vs Gravel (2026)", description: pageDescription, path }),
+          webPageSchema({ name: "Asphalt Millings vs Gravel (2026)", description: pageDescription, path }),
+          faqSchema(faqs)
         ]}
       />
 
@@ -216,7 +217,8 @@ export default function AsphaltMillingsVsGravelPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/asphalt-millings-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Use the asphalt millings calculator</Link>
-              <Link href="/asphalt-tonnage-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Estimate material tonnage</Link>
+              <Link href="/tar-and-chip-driveway-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Compare tar and chip driveways</Link>
+              <Link href="/driveway-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Compare asphalt, concrete &amp; gravel</Link>
               <Link href="/asphalt-road-cost-calculator" className="text-sm font-medium text-amber-800 underline underline-offset-4">Compare a full asphalt road surface</Link>
               <Link href="/asphalt-cost-guide" className="text-sm font-medium text-amber-800 underline underline-offset-4">Read the asphalt cost guide</Link>
             </div>

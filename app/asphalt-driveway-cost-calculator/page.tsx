@@ -5,19 +5,21 @@ import { ArrowRight, BookOpen, MapPin, ShieldCheck, Sparkles } from "lucide-reac
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { Card, CardContent } from "@/components/ui/card";
 import { StructuredData } from "@/components/seo/structured-data";
+import { computeAsphaltEstimate, formatCurrency, formatDecimal } from "@/lib/calculator/formulas";
 import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Estimate asphalt or blacktop driveway cost, tonnage, and installed ranges with U.S. defaults or your local material price per ton or tonne.";
+  "Free 2026 asphalt & blacktop driveway cost calculator: estimate tonnage and installed cost for 1-car, 2-car, or custom driveways by thickness and U.S. region.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Driveway Cost Calculator | Blacktop Cost",
+  title: "Asphalt Driveway Cost Calculator (2026): Instant Budget",
   description: pageDescription,
   path: "/asphalt-driveway-cost-calculator"
 });
@@ -139,67 +141,67 @@ const projectScopeCards = [
 
 const drivewayEstimateRows = [
   {
-    size: "Small one-car driveway",
-    area: "200-400 sq ft",
-    use: "Good for a minimum-charge check"
+    size: "Small 1-car driveway (400 sq ft)",
+    areaSqFt: 400,
+    note: "Often hits contractor minimum job charges ($1,500–$2,500+)"
   },
   {
-    size: "Standard two-car driveway",
-    area: "600-800 sq ft",
-    use: "Common homeowner planning size"
+    size: "Compact 2-car driveway (600 sq ft)",
+    areaSqFt: 600,
+    note: "Common suburban townhouse or short driveway"
   },
   {
-    size: "Large driveway or parking pad",
-    area: "1,000+ sq ft",
-    use: "Compare per-ton and per-sq-ft pricing"
+    size: "Standard 2-car driveway (800 sq ft)",
+    areaSqFt: 800,
+    note: "Typical 20 × 40 ft residential driveway"
+  },
+  {
+    size: "Large driveway or pad (1,200 sq ft)",
+    areaSqFt: 1200,
+    note: "2–3 car drive or turnaround; compare base prep separately"
   }
 ] as const;
 
 const relatedPages = [
+  {
+    href: "/asphalt-driveway-cost-by-state",
+    title: "Driveway cost by state",
+    text: "Compare 2026 installed driveway budgets (600–1,200 sq ft) across U.S. regions."
+  },
   {
     href: "/asphalt-driveway-replacement-cost-calculator",
     title: "Driveway replacement cost",
     text: "Separate removal, base repair, and new paving into one editable estimate."
   },
   {
-    href: "/asphalt-cost-calculator",
-    title: "Asphalt cost calculator",
-    text: "Estimate material and installed cost with project type included."
+    href: "/asphalt-driveway-resurfacing-cost-calculator",
+    title: "Driveway resurfacing cost",
+    text: "Estimate preparation, spot repair, and a new 1.5\"–2\" asphalt overlay."
   },
   {
-    href: "/asphalt-cost-guide",
-    title: "Asphalt cost guide",
-    text: "Read the plain-language breakdown behind the number."
-  },
-  {
-    href: "/asphalt-tonnage-calculator",
-    title: "Asphalt tonnage calculator",
-    text: "Check the material quantity before you look at the full cost."
+    href: "/asphalt-driveway-thickness",
+    title: "Driveway thickness guide",
+    text: "Compare 2\", 3\", and 4\" compacted depths and base requirements."
   },
   {
     href: "/asphalt-prices-by-state",
-    title: "Asphalt prices by state",
-    text: "Use broad regional bands to sanity-check the estimate."
-  },
-  {
-    href: "/asphalt-contractor-guide",
-    title: "Asphalt contractor guide",
-    text: "Compare quote scope and ask better questions before you hire."
-  },
-  {
-    href: "/asphalt-driveway-resurfacing-cost-calculator",
-    title: "Driveway resurfacing cost",
-    text: "Estimate preparation, spot repair, and a new asphalt overlay."
+    title: "Asphalt price per ton by state",
+    text: "Check 2026 per-ton plant pricing bands and local quote templates."
   },
   {
     href: "/asphalt-cost-per-square-foot",
     title: "Asphalt cost per square foot",
-    text: "Translate the installed range into a square-foot comparison."
+    text: "See 2026 per-sq-ft ranges across 2\" to 4\" compacted depths."
+  },
+  {
+    href: "/asphalt-contractor-guide",
+    title: "Asphalt contractor guide",
+    text: "Compare written quote scope and spot red flags before hiring."
   },
   {
     href: "/tar-and-chip-driveway-cost-calculator",
     title: "Tar and chip driveway cost",
-    text: "Compare asphalt with a chip seal driveway option."
+    text: "Compare hot-mix asphalt with a $2–$5/sq ft chip seal driveway."
   }
 ] as const;
 
@@ -235,8 +237,11 @@ export default function AsphaltDrivewayCostPage() {
               installed range you can use before asking for a quote.
             </p>
             <p className="text-sm leading-6 text-zinc-600">
-              Default pricing uses broad U.S. ranges. If you are outside the U.S., enter your local asphalt or tarmac
-              price per ton or tonne for a better material estimate.
+              Default pricing uses broad 2026 U.S. ranges. Outside the U.S.? Enter a local rate per tonne, or use our{" "}
+              <Link href="/tarmac-driveway-cost-calculator" className="font-medium text-amber-800 underline underline-offset-4">
+                tarmac driveway cost calculator
+              </Link>{" "}
+              for metric m² and UK quote planning.
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-zinc-600">
               <span className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-3 py-1">
@@ -251,6 +256,18 @@ export default function AsphaltDrivewayCostPage() {
           </div>
 
           <ContentCredentials path="/asphalt-driveway-cost-calculator" />
+
+          <DirectAnswer question="How much does an asphalt driveway cost in 2026?">
+            <p>
+              In 2026 U.S. planning ranges, paving a standard{" "}
+              <strong className="font-semibold text-zinc-950">2-car asphalt driveway (600–800 sq ft at 3 inches compacted)</strong>{" "}
+              takes roughly 11.6–15.5 tons (with 7% waste), putting the installed surface planning range around{" "}
+              <strong className="font-semibold text-zinc-950">$1,630–$3,410</strong> nationally ($2.70–$4.25/sq ft)
+              before old driveway tear-out, deep gravel base rebuilds, drainage fixes, or regional labor premiums. Use
+              the calculator below to switch between new installation, overlay, and full replacement—or enter your
+              local plant rate.
+            </p>
+          </DirectAnswer>
 
           <AsphaltCalculator mode="asphalt" defaultValues={{ areaSqFt: 800, thicknessInches: 3, wastePercent: 7, region: "national" }} />
 
@@ -294,25 +311,47 @@ export default function AsphaltDrivewayCostPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Common driveway estimate sizes</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+              2026 asphalt driveway cost examples (3&quot; compacted, U.S. national baseline)
+            </h2>
+            <p className="text-sm leading-7 text-zinc-600">
+              Calculated at 145 lb/ft³ density with 7% waste using our national planning band ($90–$140/ton material,
+              $140–$220/ton installed). Editorial planning ranges—confirm removal, base prep, and local minimums on site.
+            </p>
             <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to compare every column.</p>
             <div className="overflow-x-auto rounded-lg border border-zinc-200">
-              <table className="w-full min-w-[640px] text-left text-sm">
+              <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                   <tr>
                     <th className="px-4 py-3 font-medium">Driveway size</th>
-                    <th className="px-4 py-3 font-medium">Typical area</th>
-                    <th className="px-4 py-3 font-medium">When it fits</th>
+                    <th className="px-4 py-3 font-medium">Tons needed (3&quot; + 7%)</th>
+                    <th className="px-4 py-3 font-medium">Material planning band</th>
+                    <th className="px-4 py-3 font-medium">Installed surface band</th>
+                    <th className="px-4 py-3 font-medium">Planning note</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200">
-                  {drivewayEstimateRows.map((row) => (
-                    <tr key={row.size}>
-                      <td className="px-4 py-3 font-medium text-zinc-950">{row.size}</td>
-                      <td className="px-4 py-3 text-zinc-600">{row.area}</td>
-                      <td className="px-4 py-3 text-zinc-600">{row.use}</td>
-                    </tr>
-                  ))}
+                  {drivewayEstimateRows.map((row) => {
+                    const est = computeAsphaltEstimate({
+                      areaSqFt: row.areaSqFt,
+                      thicknessInches: 3,
+                      wastePercent: 7,
+                      region: "national"
+                    });
+                    return (
+                      <tr key={row.size}>
+                        <td className="px-4 py-3 font-medium text-zinc-950">{row.size}</td>
+                        <td className="px-4 py-3 text-zinc-700">{formatDecimal(est.tons, 1)} tons</td>
+                        <td className="px-4 py-3 text-zinc-600">
+                          {formatCurrency(est.materialLow)}–{formatCurrency(est.materialHigh)}
+                        </td>
+                        <td className="px-4 py-3 font-medium text-zinc-900">
+                          {formatCurrency(est.installedLow)}–{formatCurrency(est.installedHigh)}
+                        </td>
+                        <td className="px-4 py-3 text-zinc-600">{row.note}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

@@ -23,10 +23,10 @@ import { buildMetadata, faqSchema, organizationSchema, webAppSchema, webPageSche
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Free asphalt calculator to estimate how much asphalt you need in tons or tonnes, plus material and installed cost for driveways and paving projects.";
+  "Free 2026 asphalt calculator: enter area and depth to get tons, tonnes, cubic yards, and material ($90–$140/ton) or installed cost ranges in seconds.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Calculator — How Much Asphalt Do I Need?",
+  title: "Asphalt Calculator (2026) — Tons, Cubic Yards & Cost",
   description: pageDescription,
   path: "/"
 });
@@ -104,10 +104,10 @@ const faqs = [
 ];
 
 const specPoints = [
-  "145 lb/ft³ density",
-  "Tons + tonnes",
-  "Imperial + metric",
-  "Copyable estimate link"
+  "1 ton ≈ 55 sq ft @ 3\" (83 sq ft @ 2\")",
+  "2026 range: $90–$140/ton mat",
+  "145 lb/ft³ · Tons + tonnes",
+  "Imperial + metric · Share link"
 ] as const;
 
 const quickNav = [
@@ -125,64 +125,94 @@ const quickNavSections = quickNav.map((item) => ({ id: item.href, label: item.la
 
 const relatedCalculatorFeatureItems = [
   {
+    href: "/asphalt-prices-by-state" as Route,
+    title: "Asphalt price per ton by state",
+    text: "2026 regional per-ton planning bands, plant price cards, and quote tips.",
+    iconName: "Truck" as const
+  },
+  {
+    href: "/asphalt-millings-calculator" as Route,
+    title: "Asphalt millings calculator",
+    text: "Estimate recycled asphalt (RAP) tons, cubic yards, and driveway coverage.",
+    iconName: "Layers3" as const
+  },
+  {
     href: "/asphalt-driveway-cost-calculator" as Route,
     title: "Asphalt driveway cost calculator",
-    text: "Price out a standard driveway with tons and installed cost.",
+    text: "Price a 1-car, 2-car, or custom blacktop driveway with installed ranges.",
     iconName: "Home" as const
   },
   {
     href: "/asphalt-tonnage-calculator" as Route,
     title: "Asphalt tonnage calculator",
-    text: "Focus only on material quantity and coverage per ton.",
+    text: "Convert sq ft, sq yards, or cubic yards into tons and metric tonnes.",
     iconName: "Scale" as const
-  },
-  {
-    href: "/how-much-asphalt-do-i-need" as Route,
-    title: "How much asphalt do I need?",
-    text: "Walk through area, thickness, waste, and tons in plain language.",
-    iconName: "Ruler" as const
-  },
-  {
-    href: "/asphalt-vs-concrete-driveway-cost-calculator" as Route,
-    title: "Asphalt vs concrete",
-    text: "See the rough cost gap between the two materials.",
-    iconName: "Layers3" as const
-  },
-  {
-    href: "/driveway-cost-calculator" as Route,
-    title: "Driveway cost calculator",
-    text: "Compare asphalt, concrete, and gravel in one place.",
-    iconName: "Calculator" as const
-  },
-  {
-    href: "/parking-lot-paving-cost-calculator" as Route,
-    title: "Parking lot paving cost calculator",
-    text: "Estimate small lot paving cost with tonnage and quote scope.",
-    iconName: "Building2" as const
-  },
-  {
-    href: "/asphalt-road-cost-calculator" as Route,
-    title: "Private asphalt road cost calculator",
-    text: "Estimate asphalt surface tonnage and cost for private roads and access lanes.",
-    iconName: "Ruler" as const
   },
   {
     href: "/asphalt-cost-per-square-foot" as Route,
     title: "Asphalt cost per square foot",
-    text: "Compare installed quotes using square-foot pricing.",
+    text: "Compare 2\" to 4\" compacted thickness rates per sq ft.",
     iconName: "CircleDollarSign" as const
+  },
+  {
+    href: "/asphalt-price-per-yard" as Route,
+    title: "Asphalt price per yard",
+    text: "Convert cubic yards to short tons (~2 tons/yd³) and check material cost.",
+    iconName: "Calculator" as const
   },
   {
     href: "/hot-mix-asphalt-cost-per-ton" as Route,
     title: "Hot mix asphalt cost per ton",
-    text: "Check material unit pricing before comparing bids.",
+    text: "Compare HMA mix types and plant pickup vs. delivered vs. installed bids.",
     iconName: "Truck" as const
   },
   {
-    href: "/tar-and-chip-driveway-cost-calculator" as Route,
-    title: "Tar and chip driveway cost calculator",
-    text: "Estimate chip seal by square footage and scope.",
+    href: "/asphalt-vs-concrete-driveway-cost-calculator" as Route,
+    title: "Asphalt vs concrete",
+    text: "Compare upfront cost, maintenance, and lifespan side by side.",
     iconName: "Layers3" as const
+  },
+  {
+    href: "/asphalt-driveway-resurfacing-cost-calculator" as Route,
+    title: "Driveway resurfacing cost",
+    text: "Price prep, spot repairs, and a 1.5\"–2\" asphalt overlay.",
+    iconName: "Ruler" as const
+  },
+  {
+    href: "/asphalt-driveway-replacement-cost-calculator" as Route,
+    title: "Driveway replacement cost",
+    text: "Itemize tear-out, disposal, base repair, and new 3\" paving.",
+    iconName: "Home" as const
+  },
+  {
+    href: "/driveway-sealing-cost-calculator" as Route,
+    title: "Driveway sealing cost",
+    text: "Calculate sealer gallons for 1–2 coats, crack repair, and labor.",
+    iconName: "CircleDollarSign" as const
+  },
+  {
+    href: "/parking-lot-paving-cost-calculator" as Route,
+    title: "Parking lot paving cost",
+    text: "Estimate commercial lot tonnage, base scope, and striping takeoff.",
+    iconName: "Building2" as const
+  },
+  {
+    href: "/tar-and-chip-driveway-cost-calculator" as Route,
+    title: "Tar and chip cost calculator",
+    text: "Estimate chip-seal driveways ($2–$5/sq ft published estimate) by area and coats.",
+    iconName: "Layers3" as const
+  },
+  {
+    href: "/asphalt-road-cost-calculator" as Route,
+    title: "Private asphalt road cost",
+    text: "Plan 4\" private road and farm lane tonnage plus civil scope checks.",
+    iconName: "Ruler" as const
+  },
+  {
+    href: "/tarmac-calculator" as Route,
+    title: "Tarmac calculator (metric)",
+    text: "Convert square metres and compacted mm depth into metric tonnes.",
+    iconName: "Scale" as const
   }
 ] as const;
 
@@ -410,7 +440,7 @@ export default function HomePage() {
             description: pageDescription,
             url: siteConfig.url
           }),
-          webPageSchema({ name: "Asphalt Calculator — How Much Asphalt Do I Need?", description: pageDescription, path: "/" }),
+          webPageSchema({ name: "Asphalt Calculator (2026) — Tons, Cubic Yards & Cost", description: pageDescription, path: "/" }),
           faqSchema(faqs)
         ]}
       />
@@ -473,7 +503,16 @@ export default function HomePage() {
             </p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-600">
               That means one ton covers about 83 square feet at 2 inches, about 55 square feet at 3 inches, and roughly
-              one cubic yard comes out close to 2 tons before waste and compaction changes the number.
+              one cubic yard comes out close to 2 tons before waste and compaction changes the number. Want a quick
+              area-to-tons lookup table? See{" "}
+              <Link href="/how-much-asphalt-do-i-need" className="font-medium text-amber-700 hover:text-amber-800">
+                how much asphalt do I need
+              </Link>{" "}
+              or convert residential loads with our{" "}
+              <Link href="/blacktop-cost-per-ton" className="font-medium text-amber-700 hover:text-amber-800">
+                blacktop cost per ton
+              </Link>{" "}
+              tool.
             </p>
           </div>
 
@@ -534,8 +573,16 @@ export default function HomePage() {
                 <strong className="font-semibold text-zinc-950">Want to understand cost factors in detail?</strong>{" "}
                 <Link href="/asphalt-cost-guide" className="font-medium text-amber-700 hover:text-amber-800">
                   Read our complete asphalt cost guide
-                </Link>{" "}
-                to see how each factor changes the number and what to ask before accepting a quote.
+                </Link>
+                , test overlay vs. tear-out scopes in our{" "}
+                <Link href="/asphalt-cost-calculator" className="font-medium text-amber-700 hover:text-amber-800">
+                  asphalt cost calculator
+                </Link>
+                , or compare asphalt, concrete, and gravel in the{" "}
+                <Link href="/driveway-cost-calculator" className="font-medium text-amber-700 hover:text-amber-800">
+                  driveway cost calculator
+                </Link>
+                .
               </p>
             </div>
 

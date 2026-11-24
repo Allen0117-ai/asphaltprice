@@ -5,18 +5,20 @@ import { ArrowRight, Building2, ClipboardCheck, Truck } from "lucide-react";
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Card, CardContent } from "@/components/ui/card";
+import { computeAsphaltEstimate, formatCurrency, formatDecimal } from "@/lib/calculator/formulas";
 import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Estimate parking lot paving cost per square foot using area, thickness, tonnage, waste, base work, drainage, striping, and quote scope.";
+  "Estimate 2026 commercial parking lot paving cost: calculate asphalt tonnage, installed surface range, striping takeoff, and base work for 5,000–25,000+ sq ft.";
 
 export const metadata = buildMetadata({
-  title: "Parking Lot Paving Cost Calculator | Asphalt Estimate",
+  title: "Parking Lot Paving Cost Calculator (2026): Per Sq Ft & Lot",
   description: pageDescription,
   path: "/parking-lot-paving-cost-calculator"
 });
@@ -67,26 +69,32 @@ const quoteItems = [
   "Minimum mobilization charges and work schedule"
 ] as const;
 
+const lotSizeBenchmarks = [
+  { label: "Small retail / office lot (~15 stalls)", areaSqFt: 5000, thicknessInches: 3 },
+  { label: "Mid-size commercial lot (~30 stalls)", areaSqFt: 10000, thicknessInches: 3 },
+  { label: "Heavy-duty / delivery lot (~75 stalls)", areaSqFt: 25000, thicknessInches: 4 }
+] as const;
+
 const relatedPages = [
+  {
+    href: "/asphalt-paving-cost-calculator",
+    title: "Asphalt paving cost calculator",
+    text: "Plan smaller parking pads, shared lanes, and commercial aprons."
+  },
   {
     href: "/asphalt-cost-per-square-foot",
     title: "Asphalt cost per square foot",
-    text: "Convert a parking lot estimate into a square-foot budget range."
+    text: "Compare 2\" to 4\" compacted square-foot paving cost ranges."
   },
   {
-    href: "/hot-mix-asphalt-cost-per-ton",
-    title: "Hot mix asphalt cost per ton",
-    text: "Check the material unit before comparing paving bids."
-  },
-  {
-    href: "/asphalt-tonnage-calculator",
-    title: "Asphalt tonnage calculator",
-    text: "Focus only on tons, tonnes, coverage, and waste."
+    href: "/asphalt-road-cost-calculator",
+    title: "Private asphalt road cost",
+    text: "Estimate heavier 4\" access roads and civil scope checklists."
   },
   {
     href: "/asphalt-contractor-guide",
     title: "Contractor quote checklist",
-    text: "Review scope before choosing a paving contractor."
+    text: "Verify compacted depth, drainage, striping, and base work in writing."
   }
 ] as const;
 
@@ -125,10 +133,65 @@ export default function ParkingLotPavingCostCalculatorPage() {
 
           <ContentCredentials path="/parking-lot-paving-cost-calculator" />
 
+          <DirectAnswer question="How much does it cost to pave an asphalt parking lot in 2026?">
+            <p>
+              For a typical <strong className="font-semibold text-zinc-950">10,000 sq ft commercial parking lot (~30 stalls)</strong>{" "}
+              at 3 inches compacted with 8% waste (~195.8 tons), 2026 U.S. national planning bands estimate roughly{" "}
+              <strong className="font-semibold text-zinc-950">$27,400–$43,100</strong> for installed asphalt paving
+              (~$2.75–$4.30/sq ft) before full-depth base reconstruction, milling/tear-out, stormwater catch basins,
+              concrete curbing, wheel stops, or ADA striping. Heavy truck zones built to 4 inches use 33% more asphalt.
+            </p>
+          </DirectAnswer>
+
           <AsphaltCalculator
             mode="asphalt"
             defaultValues={{ areaSqFt: 10000, thicknessInches: 3, wastePercent: 8, region: "national" }}
           />
+
+          <section className="space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+              2026 parking lot paving planning table (U.S. national surface baseline)
+            </h2>
+            <p className="text-sm leading-7 text-zinc-600">
+              Calculated at 145 lb/ft³ density with 8% waste ($90–$140/ton material, $140–$220/ton installed). Editorial
+              planning budgets only—keep striping, curbing, milling, and drainage as separate bid items.
+            </p>
+            <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to compare every column.</p>
+            <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
+              <table className="w-full min-w-[680px] text-left text-sm">
+                <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Lot size</th>
+                    <th className="px-4 py-3 font-medium">Area &amp; depth</th>
+                    <th className="px-4 py-3 font-medium">Est. tons (8% waste)</th>
+                    <th className="px-4 py-3 font-medium">Installed surface range</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                  {lotSizeBenchmarks.map((row) => {
+                    const est = computeAsphaltEstimate({
+                      areaSqFt: row.areaSqFt,
+                      thicknessInches: row.thicknessInches,
+                      wastePercent: 8,
+                      region: "national"
+                    });
+                    return (
+                      <tr key={row.label}>
+                        <td className="px-4 py-3 font-medium text-zinc-950">{row.label}</td>
+                        <td className="px-4 py-3">
+                          {row.areaSqFt.toLocaleString("en-US")} sq ft @ {row.thicknessInches}&quot;
+                        </td>
+                        <td className="px-4 py-3">{formatDecimal(est.tons, 1)} tons</td>
+                        <td className="px-4 py-3 font-medium text-zinc-900">
+                          {formatCurrency(est.installedLow)}–{formatCurrency(est.installedHigh)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <section className="grid gap-4 md:grid-cols-3">
             {[
