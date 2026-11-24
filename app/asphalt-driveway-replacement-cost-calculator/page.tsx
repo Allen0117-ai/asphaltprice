@@ -4,10 +4,10 @@ import { buildMetadata } from "@/lib/seo";
 
 const path = "/asphalt-driveway-replacement-cost-calculator";
 const pageDescription =
-  "Estimate asphalt driveway replacement cost with editable removal, base repair, paving, and fixed-cost assumptions before comparing contractor quotes.";
+  "Estimate 2026 full asphalt driveway replacement cost: itemize tear-out, haul-away disposal, base repair, and new 3\" paving with editable local rates.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Driveway Replacement Cost Calculator",
+  title: "Asphalt Driveway Replacement Cost Calculator (2026)",
   description: pageDescription,
   path
 });
@@ -81,5 +81,5 @@ const config: CalculatorLandingPageConfig = {
 };
 
 export default function AsphaltDrivewayReplacementCostCalculatorPage() {
-  return <CalculatorLandingPage config={config} calculator={<DrivewayProjectCostCalculator mode="replacement" />} includeFaqSchema={false} showAsphaltFormula={false} />;
+  return <CalculatorLandingPage config={config} calculator={<DrivewayProjectCostCalculator mode="replacement" />} includeFaqSchema={true} showAsphaltFormula={false} />;
 }

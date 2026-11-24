@@ -2,21 +2,22 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Asphalt paving cost calculator for driveways, parking pads, small lots, overlays, replacement work, tonnage, and installed price ranges.";
+  "Calculate 2026 asphalt paving cost for parking pads, private lanes, aprons, and small commercial lots with 3\"–4\" compacted depth, tonnage, and quote checks.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Paving Cost Calculator | Driveway & Lot",
+  title: "Asphalt Paving Cost Calculator (2026): Pads, Lanes & Lots",
   description: pageDescription,
   path: "/asphalt-paving-cost-calculator"
 });
 
 const config: CalculatorLandingPageConfig = {
   title: "Asphalt Paving Cost Calculator",
-  eyebrow: "Driveway and small paving jobs",
-  description: pageDescription,
-  directAnswerQuestion: "When should I use the asphalt paving cost calculator?",
+  eyebrow: "2026 Parking Pads, Lanes & Small-Lot Estimator",
+  description:
+    "Plan 2026 paving budgets for heavy-use parking pads, shared lanes, commercial aprons, and small lots—with 3\"–4\" compacted depth defaults, tonnage math, and base-prep quote checks.",
+  directAnswerQuestion: "How much does asphalt paving cost for a pad, lane, or small lot in 2026?",
   directAnswer:
-    "Use this asphalt paving cost calculator for parking pads, private lanes, shared drives, and small lots. Enter the paved area, compacted thickness, project type, and waste allowance to estimate asphalt quantity and cost. Traffic load, base depth, drainage, truck access, striping, curbs, and minimum crew or delivery charges can all change the final price. Confirm the pavement design and site conditions with a contractor before work begins.",
+    "For heavier-use pads, shared lanes, and small lots built at 3.5 to 4 inches compacted, 2026 U.S. national surface planning bands run roughly $3.15–$5.70 per sq ft installed ($140–$220/ton installed baseline, 145 lb/ft³ + 8% waste). For example, a 1,200 sq ft parking pad at 3.5 inches requires about 27.4 tons (~$3,840–$6,030 installed surface range) before deep aggregate base, curbing, drainage, or striping. Confirm vehicle weight, subgrade strength, and mobilization fees with local paving contractors.",
   path: "/asphalt-paving-cost-calculator",
   schemaName: "Asphalt Paving Cost Calculator",
   calculatorMode: "asphalt",
@@ -80,9 +81,9 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "Parking pad", scope: "400-800 sq ft", estimate: "Watch for minimum job charges." },
-    { label: "Small private lane", scope: "1,000-2,500 sq ft", estimate: "Haul distance and access can move the price." },
-    { label: "Small lot", scope: "2,500+ sq ft", estimate: "Base prep and drainage become more important." }
+    { label: "RV / equipment pad (600 sq ft @ 3.5\")", scope: "~13.7 tons (8% waste)", estimate: "National installed surface band: ~$1,920–$3,020; verify heavy-load base stone." },
+    { label: "Shared lane / apron (1,200 sq ft @ 3.5\")", scope: "~27.4 tons (8% waste)", estimate: "National installed surface band: ~$3,840–$6,030; check haul distance and drainage." },
+    { label: "Small commercial pad (3,000 sq ft @ 4\")", scope: "~78.3 tons (8% waste)", estimate: "National installed surface band: ~$10,960–$17,230; add curbing and striping separately." }
   ],
   quoteChecks: [
     "Ask whether the bid includes grading, compaction, and base preparation.",

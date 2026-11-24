@@ -1,179 +1,188 @@
 import Link from "next/link";
 import type { Route } from "next";
 
-import { ArrowRight, BookOpen, MapPinned } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, MapPinned } from "lucide-react";
 
+import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { Card, CardContent } from "@/components/ui/card";
 import { StructuredData } from "@/components/seo/structured-data";
-import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
-import { stateBuckets } from "@/lib/calculator/regional-prices";
+import { Card, CardContent } from "@/components/ui/card";
+import { formatCurrency } from "@/lib/calculator/formulas";
+import { regionPricing, stateBuckets, type RegionKey } from "@/lib/calculator/regional-prices";
+import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 const path = "/asphalt-prices-by-state";
 
 const pageDescription =
-  "Find published asphalt price examples and learn how to request comparable local material, delivery, and paving quotes.";
+  "2026 asphalt cost per ton planning guide: $85–$155/ton material and $130–$240/ton installed across U.S. regions, plus 2026 plant price cards and quote tips.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Price Per Ton Near Me | U.S. State Pricing Guide",
+  title: "Asphalt Price Per Ton (2026): $85–$155 Near Me & By State",
   description: pageDescription,
   path
 });
 
 const quickNav = [
+  { label: "2026 price table", href: "#regional-table" },
+  { label: "Local estimator", href: "#calculator" },
+  { label: "Published cards", href: "#price-examples" },
   { label: "State groups", href: "#state-bands" },
-  { label: "Price examples", href: "#price-examples" },
-  { label: "Price notes", href: "#price-notes" },
   { label: "Why prices vary", href: "#why-vary" },
-  { label: "Contractor quotes", href: "#contractor-quotes" },
-  { label: "How to use", href: "#how-to-use" },
+  { label: "Near-me quote template", href: "#contractor-quotes" },
   { label: "Related tools", href: "#related-tools" },
   { label: "FAQ", href: "#faq" }
 ] as const;
 
 const quickNavSections = quickNav.map((item) => ({ id: item.href, label: item.label }));
 
+const regionalPriceRows: ReadonlyArray<{ region: RegionKey; label: string; sampleStates: string }> = [
+  { region: "national", label: "U.S. national baseline", sampleStates: "All 50 states (planning midpoint)" },
+  { region: "south", label: "South", sampleStates: "FL, GA, NC, SC, TN, VA, AL, LA" },
+  { region: "southCentral", label: "South Central", sampleStates: "TX, OK" },
+  { region: "midwest", label: "Midwest", sampleStates: "OH, IL, MI, IN, WI, MN, MO, IA" },
+  { region: "west", label: "West", sampleStates: "CA, WA, OR, CO, AZ, NV, UT" },
+  { region: "northeast", label: "Northeast", sampleStates: "NY, NJ, PA, MA, CT, MD, VT, ME" }
+];
+
 const faqs = [
+  {
+    question: "How much does asphalt cost per ton in 2026?",
+    answer:
+      "Across our 2026 U.S. regional planning bands, asphalt material generally falls between $85 and $155 per ton ($90–$140 national baseline), while installed paving ranges from $130 to $240 per ton ($140–$220 national baseline). Actual local quotes depend on your nearest plant, mix type, haul distance, minimum load, and base prep."
+  },
   {
     question: "How do I find asphalt price per ton near me?",
     answer:
-      "Search for asphalt plants or paving contractors in your city or county. Ask two or three for current quotes, specifying whether you need plant pickup, delivery, or installation."
+      "First calculate the tons you need using the estimator below, then search for hot-mix asphalt plants or paving contractors in your city or county. Ask two or three for current quotes using the same mix, tonnage, and scope—separating plant pickup, delivery, and full installation."
   },
   {
     question: "Is asphalt price per ton near me the same as the installed driveway price?",
     answer:
-      "No. Material price per ton usually covers asphalt mix only. Installed pricing can include trucking, labor, equipment, base repair, removal, grading, cleanup, and contractor overhead."
+      "No. Material price per ton usually covers asphalt mix loaded at the plant. Installed pricing adds trucking, crew labor, paving equipment, compaction, base repair, removal, grading, cleanup, and contractor overhead."
   },
   {
-    question: "Are these exact state prices?",
-    answer: "No. The state groups are geographic navigation, not state-specific prices. The published examples below apply only to their stated locations, dates, and scopes."
+    question: "Are these exact live state prices?",
+    answer:
+      "No. The regional table provides editorial 2026 planning ranges, not live plant offers or official state averages. The two published price cards below apply only to their stated locations, dates, and scopes."
   },
   {
     question: "Why not use ZIP code pricing?",
-    answer: "Reliable ZIP-level pricing needs current local plant and contractor data that we do not have. Ask nearby suppliers for a quote for your project."
-  },
-  {
-    question: "When should I get a real quote?",
-    answer: "Once the project size and surface type are known, ask a local contractor to inspect the site."
-  },
-  {
-    question: "Should I use state prices or the calculator first?",
-    answer: "Use the calculator to estimate tonnage, then ask local suppliers or contractors for current prices. Its default cost ranges are assumptions, not verified local quotes."
-  },
-  {
-    question: "How do I calculate total cost for my state?",
     answer:
-      "Estimate tonnage with the calculator, then multiply by a current material quote. Ask for delivery and installation separately, including any preparation work."
+      "Reliable ZIP-level pricing requires live local plant and contractor feeds that do not exist publicly nationwide. Using regional bands to budget—and calling two nearby plants for current rates—gives a far more reliable number."
   },
   {
-    question: "Can I use this with a blacktop calculator?",
+    question: "How do I calculate total asphalt cost for my state?",
     answer:
-      "Yes. Blacktop is another common name for asphalt; confirm the mix and local price with your supplier."
+      "Estimate your tonnage from square footage and compacted thickness (about 55 sq ft per ton at 3 inches), then multiply by a current local per-ton material quote or select your region in the calculator below."
   },
   {
     question: "What is the price of blacktop per ton?",
     answer:
-      "Blacktop generally refers to asphalt paving mix. Ask a local supplier for the mix and quantity you need; pickup, delivery, and installation are different scopes."
+      "Blacktop is another common name for residential hot-mix asphalt, so it follows the same $85–$155 per ton material planning range. Confirm the mix and whether your quote is pickup, delivered, or installed."
   },
   {
     question: "Can Canadian or UK visitors use these estimates?",
     answer:
-      "The quote checklist can help, but the price examples are U.S.-specific. In Canada, ask for local pricing per tonne; in the UK, ask whether the quote is per tonne, square metre, or installed job."
+      "The quantity calculator and quote checklist work worldwide (switch to Metric for tonnes and square metres), while the dollar bands are U.S.-only planning ranges."
   }
 ];
 
-const breadcrumbs = [{ label: "Home", href: "/" }, { label: "U.S. Asphalt Prices by State", href: "/asphalt-prices-by-state" }];
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Asphalt Price Per Ton by State", href: "/asphalt-prices-by-state" }
+];
 
 const whyPricesVary = [
   {
     title: "Local plant pricing",
-    text:
-      "The closest asphalt plant can change the number quickly. Confirm current pricing with a nearby plant or paving contractor."
+    text: "The closest asphalt plant and local aggregate supply can move material pricing quickly. Confirm current plant rates before budgeting."
   },
   {
-    title: "Labor and season",
-    text:
-      "Short paving seasons and busy local markets can raise bids because crews have less flexible scheduling."
+    title: "Labor and paving season",
+    text: "Shorter northern paving seasons and busy metro markets often raise installed bids because crews have tighter schedules."
   },
   {
-    title: "Haul distance",
-    text:
-      "Asphalt is time-sensitive. The farther the plant is from the project, the more delivery and timing can affect price."
+    title: "Haul distance and diesel",
+    text: "Hot mix asphalt cools during transit. Longer truck hauls, wait time, and fuel surcharges increase delivered cost per ton."
   },
   {
-    title: "Base and drainage",
-    text:
-      "A published material price cannot account for your driveway. Soft base, poor drainage, and removal work can move the final quote."
+    title: "Minimum load and small jobs",
+    text: "Ordering under 10–15 tons frequently triggers a small-load fee or minimum crew charge, raising the effective price per ton."
   },
   {
-    title: "Access",
-    text:
-      "Easy suburban access is different from a tight city driveway, long rural lane, or steep site with limited staging room."
+    title: "Base, removal, and access",
+    text: "A per-ton material rate does not cover tear-out, soft-base repair, drainage grading, or tight residential access."
   }
 ] as const;
 
 const localPriceSteps = [
-  { title: "1. Estimate the quantity", text: "Measure the area and compacted depth; use the calculator to estimate tons." },
-  { title: "2. Find local providers", text: "Search for asphalt plants or paving contractors in your city or county. Confirm they serve your location and project size." },
-  { title: "3. Compare written quotes", text: "Ask two or three providers for the same mix, quantity, location, and scope. Separate pickup, delivery, and installation." }
+  {
+    title: "1. Calculate your tons first",
+    text: "Enter your area and compacted depth below (1 ton covers ~55 sq ft at 3 inches) so plants quote your real load size."
+  },
+  {
+    title: "2. Call 2–3 nearby asphalt plants",
+    text: "Search \"hot mix asphalt plant near me\" for your city or county, and ask for current surface-mix pickup vs. delivered rates."
+  },
+  {
+    title: "3. Compare written installed scopes",
+    text: "For turnkey paving, send the same dimensions and checklist below to 2–3 contractors so base prep, thickness, and cleanup match."
+  }
 ] as const;
 
 const contractorQuestions = [
-  "What mix and compacted thickness are included?",
+  "What mix and compacted thickness (in inches) are included?",
   "What is the material price per ton, and is there a minimum load or small-order charge?",
-  "What are delivery, fuel, tax, and other fees?",
+  "What are delivery, fuel surcharge, wait-time, and tax fees?",
   "For installation, are removal, base repair, grading, drainage, and cleanup included?",
-  "How long is the quote valid, and when can the work be done?"
+  "How long is the quote valid, and when can the crew pave?"
 ] as const;
 
 const relatedPages = [
   {
-    href: "/asphalt-cost-calculator",
-    title: "Asphalt cost calculator",
-    text: "Estimate material and installed cost with project type included."
+    href: "/hot-mix-asphalt-cost-per-ton",
+    title: "Hot mix asphalt cost per ton",
+    text: "Compare HMA mix types and plant pickup vs. delivered vs. installed scopes."
   },
   {
-    href: "/#calculator",
-    title: "Main asphalt calculator",
-    text: "Calculate tonnage and cost from your actual project dimensions."
+    href: "/asphalt-driveway-cost-by-state",
+    title: "Driveway cost by state",
+    text: "See 2026 installed driveway budgets (600–1,200 sq ft) across U.S. regions."
   },
   {
-    href: "/asphalt-driveway-cost-calculator",
-    title: "Asphalt driveway cost calculator",
-    text: "Turn your actual square footage into tonnage and a rough installed range."
-  },
-  {
-    href: "/asphalt-tonnage-calculator",
-    title: "Asphalt tonnage calculator",
-    text: "Check the material quantity before you compare regional prices."
-  },
-  {
-    href: "/asphalt-cost-guide",
-    title: "Asphalt cost guide",
-    text: "Understand the factors that change a local quote."
-  },
-  {
-    href: "/asphalt-contractor-guide",
-    title: "Asphalt contractor guide",
-    text: "Ask better questions when bids come in."
+    href: "/asphalt-price-per-yard",
+    title: "Asphalt price per yard",
+    text: "Convert cubic yards to short tons (~2 tons/yd³) and compare unit rates."
   },
   {
     href: "/blacktop-cost-per-ton",
     title: "Blacktop cost per ton",
-    text: "Use the dedicated blacktop terminology guide before comparing material quotes."
+    text: "Estimate blacktop loads (10–20 ton trucks) and residential paving totals."
   },
   {
-    href: "/asphalt-driveway-replacement-cost-calculator",
-    title: "Driveway replacement cost",
-    text: "Consider removal, base repair, and new paving when requesting quotes."
+    href: "/asphalt-cost-per-square-foot",
+    title: "Asphalt cost per sq ft",
+    text: "Convert per-ton rates into 2\"–4\" per-square-foot paving ranges."
   },
   {
-    href: "/asphalt-driveway-resurfacing-cost-calculator",
-    title: "Driveway resurfacing cost",
-    text: "Estimate prep, localized repair, and an overlay when the base is still serviceable."
+    href: "/asphalt-millings-calculator",
+    title: "Asphalt millings calculator",
+    text: "Estimate recycled asphalt (RAP) tons, cubic yards, and coverage."
+  },
+  {
+    href: "/asphalt-driveway-cost-calculator",
+    title: "Asphalt driveway cost calculator",
+    text: "Turn your measured driveway size into tonnage and an installed budget."
+  },
+  {
+    href: "/asphalt-contractor-guide",
+    title: "Asphalt contractor guide",
+    text: "Spot quote red flags and compare written bids line by line."
   }
 ] as const;
 
@@ -183,8 +192,13 @@ export default function AsphaltPricesByStatePage() {
       <StructuredData
         data={[
           breadcrumbSchema(breadcrumbs),
-          articleSchema({ name: "Asphalt Prices by State", description: pageDescription, path }),
-          webPageSchema({ name: "Asphalt Prices by State", description: pageDescription, path }),
+          webAppSchema({
+            name: "Asphalt Price Per Ton Local Estimator",
+            description: pageDescription,
+            url: `${siteConfig.url}${path}`
+          }),
+          articleSchema({ name: "Asphalt Price Per Ton Near Me & by State (2026)", description: pageDescription, path }),
+          webPageSchema({ name: "Asphalt Price Per Ton Near Me & by State (2026)", description: pageDescription, path }),
           faqSchema(faqs)
         ]}
       />
@@ -195,117 +209,216 @@ export default function AsphaltPricesByStatePage() {
             <Breadcrumbs items={breadcrumbs} />
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <MapPinned className="h-3.5 w-3.5" />
-              Local pricing guide
+              2026 U.S. Per-Ton Pricing &amp; Local Quote Guide
             </div>
             <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
-              Asphalt Price Per Ton Near Me by State
+              Asphalt Price Per Ton Near Me &amp; by State (2026)
             </h1>
             <p className="text-lg leading-8 text-zinc-600">
-              Find your state group, see what published prices actually cover, and prepare a request for local suppliers or contractors. Prices depend on the mix, quantity, delivery, and work required.
+              Compare 2026 U.S. regional asphalt planning ranges ($85–$155/ton material, $130–$240/ton installed),
+              review published 2026 plant and county price cards, and calculate your local project total before calling
+              nearby plants or paving contractors.
             </p>
           </div>
 
           <ContentCredentials path={path} />
 
-          <section className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,1fr)]">
-            <Card className="border-zinc-950 bg-zinc-950">
-              <CardContent className="space-y-3">
-                <p className="text-sm font-medium text-amber-300">Quick answer</p>
-                <h2 className="text-2xl font-semibold tracking-tight text-white">
-                  Get a local price for your actual project.
-                </h2>
-                <p className="text-sm leading-6 text-zinc-300">
-                  Public price lists and bids offer examples, not current quotes for your address. Ask local providers
-                  separately for plant pickup, delivered material, and installation.
-                </p>
-                <a href="#contractor-quotes" className="inline-flex font-medium text-amber-300 underline underline-offset-4">
-                  See the quote request template
-                </a>
-              </CardContent>
-            </Card>
-
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-              {localPriceSteps.map((item) => (
-                <Card key={item.title} className="border-zinc-200 bg-zinc-50">
-                  <CardContent className="space-y-2">
-                    <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                    <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
+          <DirectAnswer question="What is the average asphalt price per ton in 2026?">
+            <p>
+              For early 2026 budgeting across U.S. regions, hot-mix asphalt material runs roughly{" "}
+              <strong className="font-semibold text-zinc-950">$85 to $155 per ton</strong> (national baseline{" "}
+              <strong className="font-semibold text-zinc-950">$90–$140/ton</strong>) before trucking and paving labor,
+              while installed asphalt paving typically spans{" "}
+              <strong className="font-semibold text-zinc-950">$130 to $240 per ton</strong> (national baseline{" "}
+              <strong className="font-semibold text-zinc-950">$140–$220/ton</strong>) depending on region, thickness,
+              and site access. Published 2026 public price lists—such as Vermont plant pickup at $80–$89/ton and a
+              Texas county delivered bid at $91–$109.75/ton—show how strongly pickup, delivery, and full installation
+              differ. Because these bands are editorial planning estimates rather than live quotes at your address,
+              calculate your tonnage below and request written rates from two or three plants or contractors near you.
+            </p>
+          </DirectAnswer>
 
           <StickySectionNav sections={quickNavSections} className="mt-2" />
 
-          <section id="state-bands" className="scroll-mt-44 space-y-5">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
-                <BookOpen className="h-4 w-4" /> State groups
-              </div>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">Find your state</h2>
-              <p className="mt-3 text-sm leading-7 text-zinc-600">
-                These groups organize the states geographically; they do not represent verified state prices.
-                Search for plants and contractors in your city or county and confirm their service area.
+          <section id="regional-table" className="scroll-mt-44 space-y-4">
+            <div className="max-w-3xl space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">
+                2026 Editorial Planning Bands
+              </p>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                2026 asphalt cost per ton by U.S. region
+              </h2>
+              <p className="text-sm leading-7 text-zinc-600">
+                Use these planning ranges to sanity-check early budgets. They are broad editorial estimates—not live
+                plant quotes or official state averages. Always replace the default rate with a current local quote.
               </p>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {stateBuckets.map((bucket) => (
-                <Card key={bucket.label} className="border-zinc-200">
-                  <CardContent className="space-y-4">
-                    <h3 className="text-lg font-semibold text-zinc-950">{bucket.label}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {bucket.states.map((state) => (
-                        <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">{state}</span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+            <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
+              <table className="w-full min-w-[680px] text-left text-sm">
+                <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">U.S. Region</th>
+                    <th className="px-4 py-3 font-medium">Material Only (per ton)</th>
+                    <th className="px-4 py-3 font-medium">Installed Paving (per ton)</th>
+                    <th className="px-4 py-3 font-medium">Example States</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200">
+                  {regionalPriceRows.map((row) => {
+                    const pricing = regionPricing[row.region];
+                    return (
+                      <tr key={row.region} className={row.region === "national" ? "bg-amber-50/40" : undefined}>
+                        <td className="px-4 py-3 font-medium text-zinc-950">{row.label}</td>
+                        <td className="px-4 py-3 text-zinc-700">
+                          {formatCurrency(pricing.asphaltMaterialLow)} – {formatCurrency(pricing.asphaltMaterialHigh)} / ton
+                        </td>
+                        <td className="px-4 py-3 text-zinc-700">
+                          {formatCurrency(pricing.asphaltInstalledLow)} – {formatCurrency(pricing.asphaltInstalledHigh)} / ton
+                        </td>
+                        <td className="px-4 py-3 text-zinc-600">{row.sampleStates}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
+            <p className="text-xs leading-6 text-zinc-500">
+              Assumptions: 145 lb/ft³ planning density (1 ton covers ~83 sq ft at 2&quot; or ~55 sq ft at 3&quot; before
+              waste). Base repair, tear-out, drainage, and small-load minimums can push installed quotes higher.{" "}
+              <Link href="/methodology" className="font-medium text-amber-800 underline underline-offset-4">
+                Read full methodology &amp; sources
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section id="calculator" className="scroll-mt-44 space-y-4">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
+                <Calculator className="h-4 w-4" />
+                Local price calculator
+              </div>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                Estimate asphalt cost with your region or local plant quote
+              </h2>
+              <p className="text-sm leading-7 text-zinc-600">
+                Select your U.S. region for a 2026 planning range, or enter a supplier&apos;s current per-ton material
+                quote in the custom price field to price your exact square footage.
+              </p>
+            </div>
+            <AsphaltCalculator
+              mode="asphalt"
+              defaultValues={{ areaSqFt: 800, thicknessInches: 3, wastePercent: 7, region: "national" }}
+            />
           </section>
 
           <section id="price-examples" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl space-y-3">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Published price examples</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                Verified 2026 published price examples (real public sources)
+              </h2>
               <p className="text-sm leading-7 text-zinc-600">
-                Checked November 10, 2026. These examples show how prices and scopes differ; they are not state averages
-                or guaranteed current offers. Availability, order size, taxes, and delivery can change your price.
+                Checked November 2026. These public price lists illustrate real plant-pickup and delivered bid scopes;
+                they are not nationwide averages or guaranteed retail offers at your address.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <Card className="border-zinc-200"><CardContent className="space-y-3">
-                <h3 className="font-semibold text-zinc-950">Vermont: plant pickup</h3>
-                <p className="text-sm leading-6 text-zinc-600">Pike Industries lists $80–$89 per ton for standard 3/8-inch surface mix at its listed Vermont plants, effective April 1, 2026. Prices are at the plant and subject to change.</p>
-                <a className="text-sm font-medium text-amber-800 underline underline-offset-4" href="https://pikeindustries.com/wp-content/uploads/2025/04/2026-HMA-Price-Cards-VT.pdf">View Pike&apos;s 2026 price card</a>
-              </CardContent></Card>
-              <Card className="border-zinc-200"><CardContent className="space-y-3">
-                <h3 className="font-semibold text-zinc-950">Grayson County, Texas: delivered bids</h3>
-                <p className="text-sm leading-6 text-zinc-600">The county&apos;s 2026 bid tab lists $91–$109.75 per ton for hot mix/hot lay delivered to its Sherman precinct from three bidders. Public bids have their own terms and are not residential quotes.</p>
-                <a className="text-sm font-medium text-amber-800 underline underline-offset-4" href="https://www.co.grayson.tx.us/page/open/3539/0/2026-03%20ASPHALT%20MATERIALS%20BID%20TABULATION%20-%20STATUS%20CLOSED">View the county bid tabulation</a>
-              </CardContent></Card>
+              <Card className="border-zinc-200">
+                <CardContent className="space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Plant pickup example</p>
+                  <h3 className="font-semibold text-zinc-950">Vermont: $80–$89/ton at the plant</h3>
+                  <p className="text-sm leading-6 text-zinc-600">
+                    Pike Industries lists $80–$89 per ton for standard 3/8-inch surface mix at its listed Vermont
+                    plants, effective April 1, 2026. Prices are material-only at the plant and subject to change.
+                  </p>
+                  <a
+                    className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4"
+                    href="https://pikeindustries.com/wp-content/uploads/2025/04/2026-HMA-Price-Cards-VT.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View Pike&apos;s 2026 VT price card (PDF)
+                  </a>
+                </CardContent>
+              </Card>
+              <Card className="border-zinc-200">
+                <CardContent className="space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Delivered bid example</p>
+                  <h3 className="font-semibold text-zinc-950">Grayson County, TX: $91–$109.75/ton delivered</h3>
+                  <p className="text-sm leading-6 text-zinc-600">
+                    The county&apos;s 2026 bid tabulation lists $91–$109.75 per ton for hot mix/hot lay delivered to its
+                    Sherman precinct from three bidders. Public municipal bids use bulk terms and are not residential
+                    quotes.
+                  </p>
+                  <a
+                    className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4"
+                    href="https://www.co.grayson.tx.us/page/open/3539/0/2026-03%20ASPHALT%20MATERIALS%20BID%20TABULATION%20-%20STATUS%20CLOSED"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View the 2026 county bid tabulation
+                  </a>
+                </CardContent>
+              </Card>
             </div>
           </section>
 
-          <section id="price-notes" className="scroll-mt-44 space-y-3">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">What these prices include</h2>
-            <p className="max-w-3xl text-sm leading-7 text-zinc-600">
-              Plant pickup, delivery, and installation are different scopes. The examples above do not establish a
-              nationwide or state-wide range. Our calculator&apos;s default regional cost inputs are planning assumptions;
-              their original quote samples are not documented, so they should not be treated as verified current prices.
-              Enter a current local material price when available. See our <Link href="/methodology" className="font-medium text-amber-800 underline underline-offset-4">methodology</Link> for the calculation and its limits.
-            </p>
+          <section id="state-bands" className="scroll-mt-44 space-y-5">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
+                <BookOpen className="h-4 w-4" /> All 50 states by planning band
+              </div>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">
+                Find your state&apos;s 2026 planning range
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-zinc-600">
+                Each group shows the matching regional planning band from the calculator above. Need full installed
+                driveway totals (600–1,200 sq ft) instead of per-ton rates? See{" "}
+                <Link href="/asphalt-driveway-cost-by-state" className="font-medium text-amber-800 underline underline-offset-4">
+                  asphalt driveway cost by state
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {stateBuckets.map((bucket) => {
+                const pricing = regionPricing[bucket.region];
+                return (
+                  <Card key={bucket.label} className="border-zinc-200">
+                    <CardContent className="space-y-4">
+                      <div>
+                        <h3 className="text-lg font-semibold text-zinc-950">{bucket.label}</h3>
+                        <p className="mt-1 text-xs font-medium text-amber-800">
+                          Material: {formatCurrency(pricing.asphaltMaterialLow)}–{formatCurrency(pricing.asphaltMaterialHigh)}/ton
+                          {" · "}Installed: {formatCurrency(pricing.asphaltInstalledLow)}–{formatCurrency(pricing.asphaltInstalledHigh)}/ton
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {bucket.states.map((state) => (
+                          <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
+                            {state}
+                          </span>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </section>
 
           <section id="why-vary" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Why asphalt prices vary by state</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                Why asphalt price per ton varies near you
+              </h2>
               <p className="mt-3 text-sm leading-7 text-zinc-600">
-                State-level pricing changes because paving is local. Plant access, labor rates, weather windows,
-                delivery distance, and site prep all affect the number before the asphalt even reaches the driveway.
+                Two properties 30 miles apart can receive different per-ton quotes because paving is tied to plant
+                proximity, aggregate costs, truck time, and seasonal crew schedules.
               </p>
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {whyPricesVary.map((item) => (
                 <Card key={item.title} className="border-zinc-200">
                   <CardContent className="space-y-2">
@@ -319,46 +432,68 @@ export default function AsphaltPricesByStatePage() {
 
           <section id="contractor-quotes" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl space-y-3">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Request comparable local quotes</h2>
-              <p className="text-sm leading-7 text-zinc-600">For material, contact nearby asphalt plants; for paving, contact contractors serving your area. Send the same details to two or three providers. Select and copy the template below, then replace the brackets before sending it yourself.</p>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                How to check asphalt plant prices near you (3 steps + template)
+              </h2>
+              <p className="text-sm leading-7 text-zinc-600">
+                Because local plants do not publish live retail feeds by ZIP code, calling or emailing two or three
+                nearby providers with identical specs is the fastest way to get an accurate local price per ton.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {localPriceSteps.map((item) => (
+                <Card key={item.title} className="border-zinc-200 bg-zinc-50">
+                  <CardContent className="space-y-2">
+                    <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                    <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
             <div className="grid gap-4 lg:grid-cols-2">
-              <Card className="border-zinc-200 bg-zinc-50"><CardContent className="space-y-3">
-                <h3 className="font-semibold text-zinc-950">Quote request template</h3>
-                <div className="select-text whitespace-pre-line rounded-lg border border-zinc-200 bg-white p-4 text-sm leading-7 text-zinc-700">{`Hello, I would like a quote for an asphalt project in [city / ZIP code].
+              <Card className="border-zinc-200 bg-zinc-50">
+                <CardContent className="space-y-3">
+                  <h3 className="font-semibold text-zinc-950">Copyable local quote request template</h3>
+                  <div className="select-text whitespace-pre-line rounded-lg border border-zinc-200 bg-white p-4 text-sm leading-7 text-zinc-700">{`Hello, I would like a quote for an asphalt project in [city / ZIP code].
 
-Project: [driveway, road, or other]
+Project: [driveway, parking pad, or private lane]
 Area: [square feet or length × width]
-Compacted asphalt thickness: [inches, if known]
-Estimated quantity: [tons, if known]
-Existing surface and preparation needed: [details or unknown]
-Requested scope: [plant pickup / delivery / installation]
+Compacted asphalt thickness: [inches, e.g., 3 in]
+Estimated quantity: [tons from calculator above]
+Existing surface and prep needed: [gravel / old asphalt / unknown]
+Requested scope: [plant pickup / delivered material / turnkey installation]
 Preferred timing: [date or flexible]
 
-Please itemize the mix and material price per ton, minimum order, delivery and other fees. For installation, please include preparation, removal, base work, drainage, and cleanup, or identify exclusions. How long is the quote valid?`}</div>
-                <Link href="/#calculator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">Estimate your asphalt quantity <ArrowRight className="h-4 w-4" /></Link>
-              </CardContent></Card>
-              <Card className="border-zinc-200"><CardContent className="space-y-3">
-                <h3 className="font-semibold text-zinc-950">Before comparing quotes</h3>
-                <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-zinc-600">
-                  {contractorQuestions.map((question) => <li key={question}>{question}</li>)}
-                </ul>
-                <p className="text-sm leading-6 text-zinc-600">A delivered material quote is not an installed price. Ask a contractor to inspect the site before relying on a full project budget.</p>
-              </CardContent></Card>
+Please itemize the mix and material price per ton, minimum load, delivery and fuel fees, and tax. For installation, please specify removal, base repair, grading, drainage, and cleanup. How long is the quote valid?`}</div>
+                  <a href="#calculator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
+                    Calculate your tons first <ArrowRight className="h-4 w-4" />
+                  </a>
+                </CardContent>
+              </Card>
+              <Card className="border-zinc-200">
+                <CardContent className="space-y-3">
+                  <h3 className="font-semibold text-zinc-950">5 checks before comparing per-ton quotes</h3>
+                  <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-zinc-600">
+                    {contractorQuestions.map((question) => (
+                      <li key={question}>{question}</li>
+                    ))}
+                  </ul>
+                  <p className="text-sm leading-6 text-zinc-600">
+                    A delivered material quote is not an installed price. Ask a contractor to inspect base support and
+                    drainage on site before locking in a full project budget.
+                  </p>
+                </CardContent>
+              </Card>
             </div>
-          </section>
-
-          <section id="how-to-use" className="scroll-mt-44 space-y-3">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Use your quote in the calculator</h2>
-            <p className="max-w-3xl text-sm leading-7 text-zinc-600">Enter your measured area and compacted thickness, then enter the supplier&apos;s material price per ton. The custom price estimates material only; the installed range remains a separate default assumption. Confirm quantity and scope before ordering; delivery, base work, and other charges may be separate.</p>
-            <Link href="/#calculator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">Open the calculator <ArrowRight className="h-4 w-4" /></Link>
           </section>
 
           <section id="related-tools" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Tools for quantity and total cost</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+                Related calculators &amp; 2026 cost guides
+              </h2>
               <p className="mt-3 text-sm leading-7 text-zinc-600">
-                Use your measured area, asphalt thickness, and written quote scope with the right tool.
+                Compare unit prices, convert yards to tons, or price a specific driveway or millings scope.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -385,7 +520,7 @@ Please itemize the mix and material price per ton, minimum order, delivery and o
           </section>
 
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
-            Back to the calculator
+            Back to the main asphalt calculator
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

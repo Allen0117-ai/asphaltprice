@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, CircleDollarSign, Layers3, Scale, TriangleAlert }
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
@@ -15,10 +16,10 @@ import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchem
 const path = "/asphalt-cost-guide";
 
 const pageDescription =
-  "Asphalt cost guide with U.S. pricing notes, formulas, waste tips, quote checks, and advice for using local ton or tonne prices.";
+  "Complete 2026 asphalt cost guide: understand per-ton ($90–$140 material) vs. per-sq-ft pricing, tonnage math, waste factors, and contractor bid checks.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Cost Guide | Pricing, Formula & Quote Tips",
+  title: "Asphalt Cost Guide (2026): Per-Ton, Per-Sq-Ft & Bid Tips",
   description: pageDescription,
   path
 });
@@ -184,9 +185,19 @@ const relatedPages = [
     text: "Estimate sealer gallons, preparation, labor, and crack-repair allowance."
   },
   {
+    href: "/asphalt-driveway-cost-by-state",
+    title: "Driveway cost by state",
+    text: "Compare 2026 installed driveway budgets (600–1,200 sq ft) by U.S. region."
+  },
+  {
+    href: "/asphalt-price-per-yard",
+    title: "Asphalt price per yard",
+    text: "Convert cubic yards to short tons (~2 tons/yd³) and check material cost."
+  },
+  {
     href: "/asphalt-millings-calculator",
     title: "Asphalt millings calculator",
-    text: "Estimate recycled asphalt tons, yards, coverage, and material cost."
+    text: "Estimate recycled asphalt (RAP) tons, yards, coverage, and material cost."
   }
 ] as const;
 
@@ -216,12 +227,26 @@ export default function AsphaltCostGuidePage() {
               preparation, and installation. This guide explains each part so you can compare quotes on the same scope.
             </p>
             <p className="text-sm leading-6 text-zinc-600">
-              Default price examples are U.S.-based. For Canada, the UK, or other markets, use the calculator with
-              Metric if needed and enter your local supplier price per ton or tonne.
+              Default price examples are U.S.-based. For Canada, the UK, or other metric markets, use our{" "}
+              <Link href="/tarmac-driveway-cost-calculator" className="font-medium text-amber-800 underline underline-offset-4">
+                tarmac driveway cost calculator
+              </Link>{" "}
+              and enter your local supplier price per tonne.
             </p>
           </div>
 
           <ContentCredentials path={path} />
+
+          <DirectAnswer question="How much does asphalt cost in 2026—and what drives the final quote?">
+            <p>
+              In 2026 U.S. planning estimates, hot-mix asphalt material runs roughly{" "}
+              <strong className="font-semibold text-zinc-950">$85–$155 per ton</strong> ($90–$140 national baseline),
+              while installed paving spans <strong className="font-semibold text-zinc-950">$130–$240 per ton</strong>{" "}
+              (about $2.70–$4.25/sq ft for a 3-inch compacted surface nationally) before old pavement removal, base
+              stone rebuilds, drainage work, or minimum crew charges. Start by calculating tonnage from area and depth,
+              then compare two or three written local bids using the exact same compacted thickness and base scope.
+            </p>
+          </DirectAnswer>
 
           <StickySectionNav sections={quickNavSections} className="mt-2" />
 

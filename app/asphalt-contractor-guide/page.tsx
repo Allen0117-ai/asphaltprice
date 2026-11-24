@@ -13,10 +13,10 @@ import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchem
 const path = "/asphalt-contractor-guide";
 
 const pageDescription =
-  "Learn how to compare asphalt contractor quotes, spot red flags, and ask better paving questions before you sign a driveway or parking lot bid.";
+  "How to hire an asphalt paving contractor: compare 3 written bids, verify compacted thickness and base prep, spot driveway scams, and use our quote checklist.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Contractor Guide | Quotes, Red Flags & Questions",
+  title: "Asphalt Contractor Guide (2026): Quotes, Red Flags & Bids",
   description: pageDescription,
   path
 });
@@ -219,7 +219,15 @@ export default function AsphaltContractorGuidePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/asphalt-prices-by-state" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
-                  See state pricing
+                  Check 2026 price per ton
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/asphalt-driveway-cost-by-state" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
+                  Driveway budgets by state
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/asphalt-paving-cost-calculator" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
+                  Estimate paving scope
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/asphalt-cost-guide" className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">

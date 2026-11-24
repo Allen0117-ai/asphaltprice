@@ -16,10 +16,10 @@ import { siteConfig } from "@/lib/site";
 const path = "/tar-and-chip-driveway-cost-calculator";
 
 const pageDescription =
-  "Estimate tar and chip driveway cost with square footage, surface scope, prep work, and comparison notes for asphalt driveways.";
+  "Estimate 2026 tar and chip (chip seal) driveway cost: $2–$5/sq ft published install benchmark, $1–$3/sq ft resurfacing, plus editable square-foot calculator.";
 
 export const metadata = buildMetadata({
-  title: "Tar and Chip Driveway Cost Calculator | Estimate Method",
+  title: "Tar & Chip Driveway Cost Calculator (2026): $2–$5/Sq Ft",
   description: pageDescription,
   path
 });
@@ -76,22 +76,22 @@ const relatedPages = [
   {
     href: "/driveway-cost-calculator",
     title: "Driveway cost calculator",
-    text: "Compare driveway materials before choosing a surface."
+    text: "Compare asphalt, concrete, and gravel on the same footprint."
   },
   {
     href: "/asphalt-driveway-cost-calculator",
     title: "Asphalt driveway cost",
-    text: "Estimate hot mix asphalt as the paved alternative."
+    text: "Estimate hot-mix asphalt as the smooth paved alternative."
   },
   {
-    href: "/asphalt-cost-per-square-foot",
-    title: "Asphalt cost per square foot",
-    text: "Compare installed square-foot pricing with asphalt."
+    href: "/asphalt-millings-vs-gravel",
+    title: "Asphalt millings vs. gravel",
+    text: "Compare recycled millings and gravel for rural or long drives."
   },
   {
-    href: "/asphalt-contractor-guide",
-    title: "Contractor quote checklist",
-    text: "Use the same quote-scope habits for any driveway surface."
+    href: "/asphalt-millings-calculator",
+    title: "Asphalt millings calculator",
+    text: "Estimate RAP tons and cubic yards if comparing millings."
   }
 ] as const;
 

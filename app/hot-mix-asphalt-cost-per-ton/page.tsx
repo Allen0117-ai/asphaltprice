@@ -15,10 +15,10 @@ import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webPageSchem
 const path = "/hot-mix-asphalt-cost-per-ton";
 
 const pageDescription =
-  "Understand hot mix asphalt cost per ton, what changes the quote, and how to compare material, delivery, and installed pricing.";
+  "Compare 2026 hot mix asphalt (HMA) cost per ton: plant pickup ($85–$155/ton planning range), delivered loads, and installed paving, plus mix-type differences.";
 
 export const metadata = buildMetadata({
-  title: "Hot Mix Asphalt Cost Per Ton | Price & Quote Guide",
+  title: "Hot Mix Asphalt Cost Per Ton (2026): Plant vs Installed",
   description: pageDescription,
   path
 });
@@ -66,19 +66,24 @@ const quoteChecks = [
 
 const relatedPages = [
   {
+    href: "/asphalt-prices-by-state",
+    title: "Asphalt price per ton by state",
+    text: "Check 2026 regional per-ton bands, plant price cards, and quote templates."
+  },
+  {
     href: "/asphalt-tonnage-calculator",
     title: "Asphalt tonnage calculator",
-    text: "Calculate the material quantity before pricing it."
+    text: "Calculate HMA tons from area, compacted depth, and density."
   },
   {
-    href: "/asphalt-prices-by-state",
-    title: "Asphalt prices by state",
-    text: "Use broad regional bands as a sanity check."
+    href: "/asphalt-price-per-yard",
+    title: "Asphalt price per yard",
+    text: "Convert cubic yards to short tons (~2 tons/yd³) when comparing loads."
   },
   {
-    href: "/parking-lot-paving-cost-calculator",
-    title: "Parking lot paving cost",
-    text: "Use the ton price inside a full lot estimate."
+    href: "/blacktop-cost-per-ton",
+    title: "Blacktop cost per ton",
+    text: "Estimate residential blacktop dump-truck loads and driveway totals."
   }
 ] as const;
 
@@ -103,35 +108,34 @@ export default function HotMixAsphaltCostPerTonPage() {
               Per-ton pricing
             </div>
             <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
-              Hot Mix Asphalt Cost Per Ton
+              Hot Mix Asphalt (HMA) Cost Per Ton: Plant vs. Installed (2026)
             </h1>
             <p className="text-lg leading-8 text-zinc-600">
-              Understand what a hot mix asphalt per-ton quote includes, what can be missing, and how to compare it
-              with a full paving estimate.
+              See how 2026 hot mix asphalt (HMA) quotes break down between plant pickup, delivered dump-truck loads,
+              and turnkey paving—and how mix grade (surface, binder/base, warm mix) changes the unit rate.
             </p>
           </div>
 
           <ContentCredentials path={path} />
 
-          <DirectAnswer question="What does hot mix asphalt cost per ton actually include?">
+          <DirectAnswer question="How much does hot mix asphalt (HMA) cost per ton in 2026?">
             <p>
-              Hot mix asphalt cost per ton usually refers to the asphalt mixture before some or all delivery and paving
-              work is added. A plant-pickup price may cover only material; a delivered price may add trucking, fuel, and
-              minimum-load charges; an installed price may also include crew, equipment, placement, compaction, and
-              contractor overhead. Base repair, grading, drainage, removal, permits, striping, curbs, and cleanup may
-              still be separate. Because those scopes differ, two per-ton numbers are not comparable until you ask what
-              each one includes. Calculate the required tons from area and compacted thickness, then multiply by the
-              current quoted rate. Regional ranges can help with early budgeting, but use a current local quote when
-              ordering. Confirm the mix, unit, delivery terms, minimums, tax, and validity period with the supplier or
-              installer.
+              In 2026 U.S. planning estimates, hot mix asphalt material typically runs{" "}
+              <strong className="font-semibold text-zinc-950">$85 to $155 per ton</strong> at the plant ($90–$140
+              national baseline), while turnkey installed paving ranges from{" "}
+              <strong className="font-semibold text-zinc-950">$130 to $240 per ton</strong> ($140–$220 national
+              baseline) before heavy tear-out or base reconstruction. Two per-ton quotes are only comparable when they
+              match both mix type (fine surface course vs. coarser binder/base course) and delivery scope (plant
+              pickup, delivered load, or placed and compacted). Always confirm your nearest plant&apos;s mix spec,
+              minimum load charge, haul rate, and tax before locking in a project budget.
             </p>
           </DirectAnswer>
 
           <section className="grid gap-4 md:grid-cols-3">
             {[
-              ["Main unit", "Hot mix asphalt is commonly priced by ton for material planning."],
-              ["Scope matters", "Material-only, delivered, and installed prices are different numbers."],
-              ["Price check", "Confirm whether the quote is material-only, delivered, or installed."]
+              ["Plant pickup (HMA material)", "2026 planning range: ~$85–$155/ton depending on U.S. region and mix grade."],
+              ["Delivered hot mix", "Adds trucking, fuel surcharges, wait time, and small-load minimums."],
+              ["Installed paving", "2026 planning range: ~$130–$240/ton for crew, paver, rolling, and overhead."]
             ].map(([title, text]) => (
               <Card key={title} className="border-zinc-200 bg-zinc-50">
                 <CardContent className="space-y-2">
@@ -143,23 +147,69 @@ export default function HotMixAsphaltCostPerTonPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Material, delivered, and installed are different prices</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+              2026 HMA quote scopes: plant pickup vs. delivered vs. installed
+            </h2>
             <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
             <div className="overflow-x-auto rounded-lg border border-zinc-200">
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                   <tr>
-                    <th className="px-4 py-3 font-medium">Quote type</th>
+                    <th className="px-4 py-3 font-medium">Quote scope</th>
+                    <th className="px-4 py-3 font-medium">2026 planning range</th>
                     <th className="px-4 py-3 font-medium">Usually includes</th>
                     <th className="px-4 py-3 font-medium">Ask about separately</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200 text-zinc-600">
-                  <tr><td className="px-4 py-3 font-medium text-zinc-950">Plant pickup</td><td className="px-4 py-3">Mix loaded at the plant</td><td className="px-4 py-3">Truck, minimum load, tax, placement</td></tr>
-                  <tr><td className="px-4 py-3 font-medium text-zinc-950">Delivered</td><td className="px-4 py-3">Material and stated delivery</td><td className="px-4 py-3">Wait time, access, labor, equipment</td></tr>
-                  <tr><td className="px-4 py-3 font-medium text-zinc-950">Installed</td><td className="px-4 py-3">Stated paving scope</td><td className="px-4 py-3">Base, removal, drainage, striping, permits</td></tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-zinc-950">Plant pickup (FOB)</td>
+                    <td className="px-4 py-3">$85–$155 / ton</td>
+                    <td className="px-4 py-3">Hot mix loaded at the plant</td>
+                    <td className="px-4 py-3">Trucking, minimum load, tax, placement</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-zinc-950">Delivered load</td>
+                    <td className="px-4 py-3">Plant rate + haul fee</td>
+                    <td className="px-4 py-3">Material and stated truck delivery</td>
+                    <td className="px-4 py-3">Wait time, fuel surcharge, labor, paver</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-zinc-950">Installed paving</td>
+                    <td className="px-4 py-3">$130–$240 / ton</td>
+                    <td className="px-4 py-3">Material, placement, rolling, stated scope</td>
+                    <td className="px-4 py-3">Old tear-out, base repair, drainage, striping</td>
+                  </tr>
                 </tbody>
               </table>
+            </div>
+            <p className="text-xs leading-6 text-zinc-500">
+              Note: Ranges above are editorial 2026 U.S. planning bands—not live plant offers. Compare regional bands
+              and published 2026 plant price cards on{" "}
+              <Link href="/asphalt-prices-by-state" className="font-medium text-amber-800 underline underline-offset-4">
+                asphalt price per ton by state
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">
+              How hot mix type affects your per-ton quote
+            </h2>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                ["Surface / wearing mix (3/8\"–1/2\")", "Finer aggregate used for the smooth top lift of residential driveways and parking lots. Often priced slightly above coarser base mix."],
+                ["Binder / base mix (3/4\"–1\")", "Larger stone aggregate laid as the structural lower layer under heavy-duty drives, lanes, and commercial lots."],
+                ["Warm mix (WMA) & cold patch", "Warm mix lowers placement temperature for cooler weather or long hauls; bagged/bulk cold patch is priced for small repairs, not full paving."]
+              ].map(([title, text]) => (
+                <Card key={title} className="border-zinc-200">
+                  <CardContent className="space-y-2">
+                    <p className="text-base font-medium text-zinc-950">{title}</p>
+                    <p className="text-sm leading-6 text-zinc-600">{text}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </section>
 

@@ -4,6 +4,7 @@ import { Calculator, MapPinned } from "lucide-react";
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -12,10 +13,10 @@ import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Compare tarmac driveway prices with a cost calculator for metric tonnes, square metres, local rates, and installed driveway planning.";
+  "Plan 2026 tarmac driveway prices per m² or per tonne: enter local UK/metric rates to compare resurfacing, full excavation, edging, and drainage quote scope.";
 
 export const metadata = buildMetadata({
-  title: "Tarmac Driveway Prices & Cost Calculator | Tonnes",
+  title: "Tarmac Driveway Cost Calculator (2026): Metric & UK Guide",
   description: pageDescription,
   path: "/tarmac-driveway-cost-calculator"
 });
@@ -88,6 +89,16 @@ export default function TarmacDrivewayCostCalculatorPage() {
           </div>
 
           <ContentCredentials path="/tarmac-driveway-cost-calculator" />
+
+          <DirectAnswer question="How should I budget a tarmac driveway cost in 2026?">
+            <p>
+              Start by converting your driveway&apos;s square metres and compacted depth (typically 50–75 mm across
+              binder and wearing courses) into metric tonnes, then enter your local contractor or quarry rate per tonne.
+              Because UK and Canadian tarmac bids vary heavily by excavation, MOT Type 1 sub-base depth, kerb edging,
+              Soakaway/SuDS drainage, and skip hire, always compare two or three written quotes on the exact same
+              specification—not just a headline price per m².
+            </p>
+          </DirectAnswer>
 
           <AsphaltCalculator
             mode="asphalt"

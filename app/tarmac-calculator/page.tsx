@@ -2,21 +2,22 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Estimate tarmac tonnes and cost from square metres, compacted thickness, waste, and a local price per tonne, with metric driveway planning guidance.";
+  "Free metric tarmac calculator: convert square metres and compacted millimetres (50–75 mm) into metric tonnes with waste allowance and custom per-tonne price.";
 
 export const metadata = buildMetadata({
-  title: "Tarmac Calculator | Tonnes, Area & Cost",
+  title: "Tarmac Calculator (Metric): m² & mm Depth to Tonnes",
   description: pageDescription,
   path: "/tarmac-calculator"
 });
 
 const config: CalculatorLandingPageConfig = {
-  title: "Tarmac Calculator",
-  eyebrow: "Metric tarmac planning",
-  description: pageDescription,
-  directAnswerQuestion: "How do I calculate tonnes of tarmac?",
+  title: "Tarmac Calculator (Metric m² to Tonnes)",
+  eyebrow: "Metric Tarmac Quantity & Tonnage Tool",
+  description:
+    "Convert square metres (m²) and compacted millimetres (mm) directly into metric tonnes of tarmac or asphalt, with built-in waste allowance and an optional local price per tonne.",
+  directAnswerQuestion: "How do I calculate tonnes of tarmac from square metres and millimetres?",
   directAnswer:
-    "Measure the finished area in square metres and enter the compacted depth in millimetres. The calculator converts the volume to metric tonnes and includes a waste allowance for the project shape and access. Use a current local price per tonne, then confirm the material, delivery, base work, drainage, and cleanup included in the quote.",
+    "Multiply area in square metres by compacted depth in metres (mm ÷ 1,000) and a planning density near 2.32 tonnes/m³ (equivalent to 145 lb/ft³), then add 5%–10% waste. At 50 mm compacted depth, 1 metric tonne covers roughly 8.6 m² before waste; at 65 mm depth, 1 tonne covers roughly 6.6 m². For a 60 m² driveway at 65 mm with 7% waste, plan about 9.7 metric tonnes. Confirm the exact aggregate mix density with your local UK or metric supplier.",
   path: "/tarmac-calculator",
   schemaName: "Tarmac Calculator",
   calculatorMode: "asphalt",
@@ -80,9 +81,9 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "Small driveway", scope: "30-45 sq m", estimate: "Good for a first quantity check." },
-    { label: "Two-car driveway", scope: "45-75 sq m", estimate: "Use local price per tonne if available." },
-    { label: "Long drive", scope: "75+ sq m", estimate: "Access and base work matter more." }
+    { label: "Small 1-car drive (30 m² @ 50 mm)", scope: "~3.7 metric tonnes (incl. 7% waste)", estimate: "Ask your local supplier about part-load delivery charges." },
+    { label: "Standard 2-car drive (60 m² @ 65 mm)", scope: "~9.7 metric tonnes (incl. 7% waste)", estimate: "Enter your local £/€ per-tonne quote above for material cost." },
+    { label: "Large drive (100 m² @ 75 mm)", scope: "~18.7 metric tonnes (incl. 7% waste)", estimate: "Confirm binder + surface course layers and MOT Type 1 sub-base." }
   ],
   quoteChecks: [
     "Confirm whether the quote uses tonnes, square metres, or a full job total.",

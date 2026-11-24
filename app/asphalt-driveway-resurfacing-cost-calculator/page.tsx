@@ -4,10 +4,10 @@ import { buildMetadata } from "@/lib/seo";
 
 const path = "/asphalt-driveway-resurfacing-cost-calculator";
 const pageDescription =
-  "Estimate asphalt driveway resurfacing cost with editable preparation, spot repair, overlay paving, and fixed costs before comparing contractor quotes.";
+  "Estimate 2026 asphalt overlay & resurfacing cost: break down milling prep, spot repairs, 1.5\"–2\" overlay paving, and fixed charges using local rates.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Driveway Resurfacing Cost Calculator",
+  title: "Asphalt Driveway Resurfacing Cost Calculator (2026)",
   description: pageDescription,
   path
 });
@@ -81,5 +81,5 @@ const config: CalculatorLandingPageConfig = {
 };
 
 export default function AsphaltDrivewayResurfacingCostCalculatorPage() {
-  return <CalculatorLandingPage config={config} calculator={<DrivewayProjectCostCalculator mode="resurfacing" />} includeFaqSchema={false} showAsphaltFormula={false} />;
+  return <CalculatorLandingPage config={config} calculator={<DrivewayProjectCostCalculator mode="resurfacing" />} includeFaqSchema={true} showAsphaltFormula={false} />;
 }

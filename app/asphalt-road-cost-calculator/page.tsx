@@ -3,10 +3,10 @@ import { buildMetadata } from "@/lib/seo";
 
 const path = "/asphalt-road-cost-calculator";
 const pageDescription =
-  "Estimate private asphalt road cost, tonnage, and surface paving ranges while keeping base, drainage, earthwork, engineering, and permits visible.";
+  "Estimate 2026 private asphalt road and farm lane paving cost: calculate 4\" surface tonnage and paving ranges while itemizing base, culverts, and drainage.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Road Cost Calculator | Private Roads",
+  title: "Private Asphalt Road Cost Calculator (2026): Lanes & Tonnage",
   description: pageDescription,
   path
 });
@@ -170,5 +170,5 @@ const config: CalculatorLandingPageConfig = {
 };
 
 export default function AsphaltRoadCostCalculatorPage() {
-  return <CalculatorLandingPage config={config} includeFaqSchema={false} />;
+  return <CalculatorLandingPage config={config} includeFaqSchema={true} />;
 }

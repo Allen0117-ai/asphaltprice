@@ -149,21 +149,45 @@ const searchPages: readonly SearchPage[] = [
   },
   {
     href: "/asphalt-prices-by-state" as Route,
-    title: "Asphalt prices by state",
-    description: "Check regional asphalt price bands and what moves them.",
-    keywords: ["state", "regional", "price bands", "pricing"]
+    title: "Asphalt price per ton by state",
+    description: "Check 2026 per-ton planning ranges, published plant price cards, and local quote tips.",
+    keywords: ["state", "near me", "price per ton", "cost per ton", "regional", "pricing"]
+  },
+  {
+    href: "/asphalt-driveway-cost-by-state" as Route,
+    title: "Asphalt driveway cost by state",
+    description: "Compare 2026 installed driveway budgets for 600–1,200 sq ft across U.S. regions.",
+    keywords: ["driveway cost by state", "regional driveway", "state budget", "installed driveway"]
+  },
+  {
+    href: "/asphalt-price-per-yard" as Route,
+    title: "Asphalt price per cubic yard",
+    description: "Convert cubic yards to short tons and compare yard vs. ton material pricing.",
+    keywords: ["price per yard", "cubic yard", "yards to tons", "volume", "conversion"]
   },
   {
     href: "/tarmac-calculator" as Route,
-    title: "Tarmac calculator",
-    description: "Calculate tarmac tonnes, metric area, thickness, and cost.",
-    keywords: ["tarmac", "tonnes", "metric", "uk"]
+    title: "Tarmac calculator (metric)",
+    description: "Calculate tarmac tonnes from square metres, compacted mm depth, and waste.",
+    keywords: ["tarmac", "tonnes", "metric", "uk", "square metres"]
+  },
+  {
+    href: "/tarmac-driveway-cost-calculator" as Route,
+    title: "Tarmac driveway cost calculator",
+    description: "Plan 2026 tarmac driveway prices per square metre or per tonne with local UK/metric rates.",
+    keywords: ["tarmac driveway", "tarmac prices", "uk driveway", "metric cost"]
   },
   {
     href: "/how-much-asphalt-do-i-need" as Route,
     title: "How much asphalt do I need?",
-    description: "Walk through area, thickness, waste, and order size.",
-    keywords: ["order", "waste", "area", "thickness"]
+    description: "Area-to-tons lookup chart, coverage per ton, waste guide, and free calculator.",
+    keywords: ["order", "waste", "area", "thickness", "coverage chart"]
+  },
+  {
+    href: "/methodology" as Route,
+    title: "Data and methodology",
+    description: "Formula, 145 lb/ft³ density assumption, FHWA/BLS/EIA sources, and estimate limits.",
+    keywords: ["formula", "density", "sources", "methodology", "fhwa", "bls"]
   }
 ];
 

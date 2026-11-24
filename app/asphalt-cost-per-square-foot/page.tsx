@@ -5,6 +5,7 @@ import { ArrowRight, Calculator, CircleDollarSign, Ruler } from "lucide-react";
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
@@ -15,10 +16,10 @@ import { siteConfig } from "@/lib/site";
 const path = "/asphalt-cost-per-square-foot";
 
 const pageDescription =
-  "Estimate asphalt cost per square foot for driveways, pads, and small paving jobs using area, thickness, tonnage, and quote scope.";
+  "2026 asphalt cost per square foot planning chart: compare 2\", 2.5\", 3\", and 4\" compacted thickness for material vs. installed paving, plus live calculator.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Cost Per Square Foot | Driveway & Paving Guide",
+  title: "Asphalt Cost Per Square Foot (2026): 2\" to 4\" Price Chart",
   description: pageDescription,
   path
 });
@@ -73,37 +74,51 @@ const formulas = [
 
 const planningRanges = [
   {
-    thickness: "2 inches",
-    material: "About $1–$2 / sq ft",
-    installed: "About $2–$3 / sq ft"
+    thickness: "2 inches (overlay / light)",
+    tonsPer1000SqFt: "~12.9 tons / 1,000 sq ft",
+    material: "$1.15–$1.80 / sq ft",
+    installed: "$1.80–$2.85 / sq ft"
   },
   {
-    thickness: "3 inches",
-    material: "About $2–$3 / sq ft",
-    installed: "About $3–$4 / sq ft"
+    thickness: "2.5 inches (residential)",
+    tonsPer1000SqFt: "~16.2 tons / 1,000 sq ft",
+    material: "$1.45–$2.25 / sq ft",
+    installed: "$2.25–$3.55 / sq ft"
+  },
+  {
+    thickness: "3 inches (standard driveway)",
+    tonsPer1000SqFt: "~19.4 tons / 1,000 sq ft",
+    material: "$1.75–$2.70 / sq ft",
+    installed: "$2.70–$4.25 / sq ft"
+  },
+  {
+    thickness: "4 inches (heavy-duty / lot)",
+    tonsPer1000SqFt: "~25.9 tons / 1,000 sq ft",
+    material: "$2.30–$3.60 / sq ft",
+    installed: "$3.60–$5.70 / sq ft"
   }
 ] as const;
 
 const relatedPages = [
   {
     href: "/asphalt-driveway-cost-calculator",
-    title: "Driveway cost calculator",
-    text: "Estimate a residential driveway with installed pricing."
+    title: "Asphalt driveway cost calculator",
+    text: "Price 1-car, 2-car, and custom residential driveways in seconds."
+  },
+  {
+    href: "/asphalt-prices-by-state",
+    title: "Asphalt price per ton by state",
+    text: "Compare 2026 U.S. regional per-ton planning bands and local quote tips."
+  },
+  {
+    href: "/asphalt-driveway-thickness",
+    title: "Driveway thickness guide",
+    text: "Decide between 2\", 3\", and 4\" compacted depth for your vehicle load."
   },
   {
     href: "/parking-lot-paving-cost-calculator",
     title: "Parking lot paving cost",
-    text: "Use square-foot pricing for a small lot or commercial pad."
-  },
-  {
-    href: "/hot-mix-asphalt-cost-per-ton",
-    title: "Hot mix cost per ton",
-    text: "Check the material unit behind the square-foot price."
-  },
-  {
-    href: "/asphalt-cost-guide",
-    title: "Asphalt cost guide",
-    text: "Understand the cost drivers before comparing bids."
+    text: "Estimate square-foot paving plus striping for 5,000–25,000+ sq ft lots."
   }
 ] as const;
 
@@ -133,44 +148,59 @@ export default function AsphaltCostPerSquareFootPage() {
               Square-foot pricing
             </div>
             <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
-              Asphalt Cost Per Square Foot
+              Asphalt Cost Per Square Foot (2026 Price Chart)
             </h1>
             <p className="text-lg leading-8 text-zinc-600">
-              See how square-foot pricing changes with asphalt tonnage, thickness, and the work included in a quote
-              for driveways, pads, and small paving jobs.
+              Compare 2026 asphalt paving prices per square foot across 2&quot;, 2.5&quot;, 3&quot;, and 4&quot;
+              compacted thicknesses—separating material-only costs from installed surface ranges.
             </p>
           </div>
 
           <ContentCredentials path={path} />
 
+          <DirectAnswer question="How much does asphalt cost per square foot in 2026?">
+            <p>
+              Using our 2026 U.S. national planning baseline ($90–$140/ton material, $140–$220/ton installed, 145
+              lb/ft³, 7% waste), a standard 3-inch compacted asphalt surface averages roughly{" "}
+              <strong className="font-semibold text-zinc-950">$1.75–$2.70 per sq ft for material</strong> and{" "}
+              <strong className="font-semibold text-zinc-950">$2.70–$4.25 per sq ft installed</strong> before old
+              pavement tear-out, base stone rebuilds, drainage fixes, or small-job minimums. Thinner 2-inch overlays
+              estimate around $1.80–$2.85/sq ft installed, while 4-inch heavy-duty sections run $3.60–$5.70/sq ft. Always
+              confirm compacted depth and base scope when comparing local per-sq-ft contractor bids.
+            </p>
+          </DirectAnswer>
+
           <AsphaltCalculator mode="asphalt" defaultValues={{ areaSqFt: 1000, thicknessInches: 3, wastePercent: 7, region: "national" }} />
 
           <section className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6">
             <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Quick price range</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">2026 Quick Price Chart</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">
-                Typical U.S. planning ranges by compacted thickness
+                2026 U.S. planning cost per square foot by compacted thickness
               </h2>
               <p className="mt-3 text-sm leading-7 text-zinc-600">
-                These rounded U.S. planning ranges use the calculator&apos;s national price assumptions and a 7% waste
-                allowance. Base repair, removal, drainage, access, and small-job minimums can raise a contractor quote.
+                Editorial 2026 planning ranges derived from the calculator&apos;s national baseline ($90–$140/ton
+                material, $140–$220/ton installed) at 145 lb/ft³ with 7% waste—not live contractor quotes. Removal, base
+                reconstruction, drainage, and minimum crew charges can add $1–$4+/sq ft.
               </p>
             </div>
             <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
-              <table className="w-full min-w-[560px] text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                   <tr>
                     <th className="px-4 py-3 font-medium">Compacted thickness</th>
+                    <th className="px-4 py-3 font-medium">Asphalt needed (incl. 7% waste)</th>
                     <th className="px-4 py-3 font-medium">Material only</th>
-                    <th className="px-4 py-3 font-medium">Installed planning range</th>
+                    <th className="px-4 py-3 font-medium">Installed surface range</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200">
                   {planningRanges.map((row) => (
                     <tr key={row.thickness}>
                       <td className="px-4 py-3 font-medium text-zinc-950">{row.thickness}</td>
+                      <td className="px-4 py-3 text-zinc-600">{row.tonsPer1000SqFt}</td>
                       <td className="px-4 py-3 text-zinc-600">{row.material}</td>
-                      <td className="px-4 py-3 text-zinc-600">{row.installed}</td>
+                      <td className="px-4 py-3 font-medium text-zinc-900">{row.installed}</td>
                     </tr>
                   ))}
                 </tbody>

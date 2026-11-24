@@ -3,21 +3,22 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Asphalt millings calculator for estimating tons, cubic yards, coverage, and material cost for milled asphalt, crushed asphalt, or RAP using local prices.";
+  "Free asphalt millings (RAP) calculator: convert driveway length, width, and compacted depth (3\"–6\") into tons, cubic yards, coverage, and local material cost.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Millings Calculator | Tons & Cubic Yards",
+  title: "Asphalt Millings Calculator (2026): Tons, Yards & Coverage",
   description: pageDescription,
   path: "/asphalt-millings-calculator"
 });
 
 const config: CalculatorLandingPageConfig = {
   title: "Asphalt Millings Calculator",
-  eyebrow: "Milled asphalt, crushed asphalt, and RAP",
-  description: pageDescription,
+  eyebrow: "2026 RAP, Milled & Crushed Asphalt Estimator",
+  description:
+    "Calculate how many tons and compacted cubic yards of asphalt millings (RAP) you need for a driveway, lane, or parking pad—with editable compacted density and local per-ton pricing.",
   directAnswerQuestion: "How much asphalt millings do I need?",
   directAnswer:
-    "Measure length, width, compacted depth, and the supplier's compacted density to estimate asphalt millings in tons and cubic yards. The same method can be used for reclaimed asphalt pavement (RAP) or crushed asphalt when the supplier provides a suitable density. Because recycled material varies, confirm the scale-ticket weight, truck capacity, and recommended installed depth before ordering. This estimate covers material quantity, not base design, drainage, or final pavement performance.",
+    "At a common 120 lb/ft³ compacted planning density, 1 ton of asphalt millings covers about 67 sq ft at 3 inches, 50 sq ft at 4 inches, or 33 sq ft at 6 inches before extra allowance. For example, a 100 × 12 ft driveway (1,200 sq ft) at 4 inches compacted takes about 24 tons before allowance, or ~26.4 tons with a 10% buffer (14.8 compacted cubic yards). Because recycled asphalt pavement (RAP) varies by gradation and moisture, confirm compacted density, loose truck volume, and scale-ticket weight with your supplier before ordering.",
   path: "/asphalt-millings-calculator",
   schemaName: "Asphalt Millings Calculator",
   calculatorMode: "asphalt",
@@ -89,9 +90,10 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "Short driveway repair", scope: "400-800 sq ft", estimate: "Confirm whether the supplier can deliver a partial load." },
-    { label: "Long driveway", scope: "1,000-2,500 sq ft", estimate: "Check the planned compacted depth and rolling method." },
-    { label: "Parking or access area", scope: "2,500+ sq ft", estimate: "Review drainage, base support, and truck access before ordering." }
+    { label: "50 × 12 ft driveway (600 sq ft)", scope: "4 in compacted @ 120 lb/ft³ + 10% allowance", estimate: "~13.2 tons (7.4 compacted yd³); check partial-load delivery fees." },
+    { label: "100 × 12 ft driveway (1,200 sq ft)", scope: "4 in compacted @ 120 lb/ft³ + 10% allowance", estimate: "~26.4 tons (14.8 compacted yd³); typical 1–2 tandem dump loads." },
+    { label: "150 × 12 ft lane (1,800 sq ft)", scope: "4 in compacted @ 120 lb/ft³ + 10% allowance", estimate: "~39.6 tons (22.2 compacted yd³); confirm spreading and rolling." },
+    { label: "200 × 12 ft farm drive (2,400 sq ft)", scope: "6 in compacted @ 120 lb/ft³ + 10% allowance", estimate: "~79.2 tons (44.4 compacted yd³); verify base drainage and truck turnouts." }
   ],
   quoteChecks: [
     "Confirm whether the supplier prices asphalt millings by ton, cubic yard, truckload, or delivered load.",
@@ -101,19 +103,24 @@ const config: CalculatorLandingPageConfig = {
   ],
   relatedPages: [
     {
-      href: "/asphalt-tonnage-calculator",
-      title: "Asphalt tonnage calculator",
-      text: "Estimate tons for conventional asphalt paving material."
-    },
-    {
-      href: "/asphalt-cost-guide",
-      title: "Asphalt cost guide",
-      text: "Learn the main material and paving cost factors."
-    },
-    {
       href: "/asphalt-millings-vs-gravel",
       title: "Asphalt millings vs. gravel",
-      text: "Compare recycled asphalt and gravel for a driveway project."
+      text: "Compare cost factors, binding, drainage, and upkeep before choosing."
+    },
+    {
+      href: "/asphalt-prices-by-state",
+      title: "Asphalt price per ton by state",
+      text: "Compare hot-mix asphalt per-ton ranges and local quote tips."
+    },
+    {
+      href: "/asphalt-price-per-yard",
+      title: "Asphalt price per cubic yard",
+      text: "Convert between cubic yards and short tons with editable density."
+    },
+    {
+      href: "/asphalt-tonnage-calculator",
+      title: "Asphalt tonnage calculator",
+      text: "Estimate hot-mix asphalt tons at 145 lb/ft³ for paved surfaces."
     }
   ],
   faqs: [
@@ -145,7 +152,7 @@ export default function AsphaltMillingsCalculatorPage() {
     <CalculatorLandingPage
       config={config}
       calculator={<AsphaltMillingsCalculator />}
-      includeFaqSchema={false}
+      includeFaqSchema={true}
       showAsphaltFormula={false}
     />
   );

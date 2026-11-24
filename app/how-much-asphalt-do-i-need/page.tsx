@@ -5,21 +5,23 @@ import { ArrowRight, Calculator, ClipboardCheck, PackageCheck, Ruler, Scale, Tru
 
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { Card, CardContent } from "@/components/ui/card";
 import { StructuredData } from "@/components/seo/structured-data";
+import { computeAsphaltTons, formatDecimal } from "@/lib/calculator/formulas";
 import { articleSchema, buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 const path = "/how-much-asphalt-do-i-need";
 
 const pageDescription =
-  "How much asphalt do I need? Use the free tonnage calculator to estimate tons from area and thickness, then add a practical waste allowance.";
+  "Quick answer: 1 ton of asphalt covers ~83 sq ft at 2\" or ~55 sq ft at 3\". Use our area-to-tons lookup table, formula, waste guide, and free calculator.";
 
 export const metadata = buildMetadata({
-  title: "How Much Asphalt Do I Need? Free Tonnage Calculator",
+  title: "How Much Asphalt Do I Need? 2026 Formula & Coverage Chart",
   description: pageDescription,
   path
 });
@@ -97,21 +99,28 @@ const wasteGuide = [
   ["10%+", "Curves, repairs, tight access, hand placement, or uncertain measurements."]
 ] as const;
 
+const lookupAreas = [200, 400, 600, 800, 1000, 2000] as const;
+
 const relatedPages = [
   {
     href: "/asphalt-tonnage-calculator",
-    title: "Use the tonnage calculator",
-    text: "Enter your measured area and thickness when you want the number calculated for you."
+    title: "Asphalt tonnage & density calculator",
+    text: "Convert square yards, cubic yards, or custom mix density into tons."
   },
   {
-    href: "/asphalt-driveway-cost-calculator",
-    title: "Estimate the installed cost",
-    text: "Use the same area to turn quantity into a rough driveway budget."
+    href: "/asphalt-driveway-thickness",
+    title: "Asphalt driveway thickness guide",
+    text: "Decide between 2\", 3\", and 4\" compacted depth before ordering."
   },
   {
     href: "/asphalt-prices-by-state",
-    title: "Check regional price bands",
-    text: "See whether your local quote looks low, normal, or high for your area."
+    title: "Asphalt price per ton by state",
+    text: "Turn your tonnage into a 2026 regional material or installed budget."
+  },
+  {
+    href: "/asphalt-millings-calculator",
+    title: "Asphalt millings calculator",
+    text: "Need recycled asphalt (RAP) instead of hot mix? Use 120 lb/ft³ math."
   }
 ] as const;
 
@@ -149,12 +158,62 @@ export default function HowMuchAsphaltPage() {
 
           <ContentCredentials path={path} />
 
+          <DirectAnswer question="How much asphalt do I need for my square footage?">
+            <p>
+              Use the planning formula{" "}
+              <strong className="font-semibold text-zinc-950">Area (sq ft) × Depth (ft) × 145 ÷ 2,000</strong>, then
+              add 5%–10% waste. As a quick rule of thumb at 145 lb/ft³,{" "}
+              <strong className="font-semibold text-zinc-950">1 ton covers ~83 sq ft at 2 inches</strong> or{" "}
+              <strong className="font-semibold text-zinc-950">~55 sq ft at 3 inches</strong> before waste. For a common
+              800 sq ft two-car driveway at 3 inches compacted, plan roughly{" "}
+              <strong className="font-semibold text-zinc-950">15.5 tons</strong> (including 7% waste).
+            </p>
+          </DirectAnswer>
+
           <StickySectionNav sections={quickNavSections} className="mt-2" />
 
           <AsphaltCalculator
             mode="tonnage"
             defaultValues={{ areaSqFt: 500, thicknessInches: 3, wastePercent: 7, region: "national" }}
           />
+
+          <section className="space-y-4">
+            <div className="max-w-3xl space-y-2">
+              <h2 className="text-2xl font-semibold text-zinc-950">Quick area-to-tons asphalt lookup chart (incl. 7% waste)</h2>
+              <p className="text-sm leading-7 text-zinc-600">
+                Planning estimates at 145 lb/ft³ compacted density with a 7% waste buffer. Confirm mix density and truck
+                minimums with your local asphalt plant before ordering.
+              </p>
+            </div>
+            <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
+            <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Paved area</th>
+                    <th className="px-4 py-3 font-medium">At 2&quot; compacted</th>
+                    <th className="px-4 py-3 font-medium">At 3&quot; compacted</th>
+                    <th className="px-4 py-3 font-medium">At 4&quot; compacted</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                  {lookupAreas.map((area) => {
+                    const t2 = computeAsphaltTons({ areaSqFt: area, thicknessInches: 2, wastePercent: 7, region: "national" });
+                    const t3 = computeAsphaltTons({ areaSqFt: area, thicknessInches: 3, wastePercent: 7, region: "national" });
+                    const t4 = computeAsphaltTons({ areaSqFt: area, thicknessInches: 4, wastePercent: 7, region: "national" });
+                    return (
+                      <tr key={area}>
+                        <td className="px-4 py-3 font-medium text-zinc-950">{area.toLocaleString("en-US")} sq ft</td>
+                        <td className="px-4 py-3">{formatDecimal(t2, 1)} tons</td>
+                        <td className="px-4 py-3 font-medium text-zinc-900">{formatDecimal(t3, 1)} tons</td>
+                        <td className="px-4 py-3">{formatDecimal(t4, 1)} tons</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <section id="quick-answer" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.6fr)]">
             <div className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
@@ -232,7 +291,7 @@ export default function HowMuchAsphaltPage() {
 
           <section id="related-tools" className="scroll-mt-24 space-y-4">
             <h2 className="text-2xl font-semibold text-zinc-950">After you know the amount</h2>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
                 <Link key={item.href} href={item.href as Route}>
                   <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">

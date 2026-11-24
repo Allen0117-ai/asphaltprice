@@ -6,6 +6,7 @@ import { ArrowRight, Scale, BookOpen } from "lucide-react";
 import { AsphaltCalculator } from "@/components/calculator/asphalt-calculator";
 import { AsphaltUnitConverter } from "@/components/calculator/asphalt-unit-converter";
 import { ContentCredentials } from "@/components/content/content-credentials";
+import { DirectAnswer } from "@/components/content/direct-answer";
 import { FaqAccordion } from "@/components/content/faq-accordion";
 import { StickySectionNav } from "@/components/content/sticky-section-nav";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
@@ -15,10 +16,10 @@ import { buildMetadata, breadcrumbSchema, faqSchema, webAppSchema, webPageSchema
 import { siteConfig } from "@/lib/site";
 
 const pageDescription =
-  "Calculate asphalt tons, tonnes, density, cubic-yard weight, and square-yards-to-tons conversions for paving material planning.";
+  "Convert square feet, square yards, or cubic yards into asphalt tons or metric tonnes using 145 lb/ft³ density, waste allowance, and coverage per ton.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Tonnage & Density Calculator | Yards to Tons",
+  title: "Asphalt Tonnage Calculator: Sq Ft & Yards to Tons (2026)",
   description: pageDescription,
   path: "/asphalt-tonnage-calculator"
 });
@@ -154,14 +155,24 @@ const relatedPages = [
     text: "Use the tonnage result with a material price quote."
   },
   {
+    href: "/asphalt-price-per-yard",
+    title: "Asphalt price per cubic yard",
+    text: "Convert cubic yards to short tons (~2 tons/yd³) and compare unit rates."
+  },
+  {
+    href: "/tarmac-calculator",
+    title: "Tarmac calculator (metric)",
+    text: "Convert square metres and millimetres directly into metric tonnes."
+  },
+  {
     href: "/asphalt-millings-calculator",
     title: "Asphalt millings calculator",
-    text: "Use a dedicated density range for recycled asphalt pavement and millings."
+    text: "Use a 120 lb/ft³ compacted density range for recycled asphalt (RAP)."
   },
   {
     href: "/asphalt-cost-per-square-foot",
     title: "Asphalt cost per square foot",
-    text: "Convert material and installed estimates into a square-foot view."
+    text: "Convert tonnage and thickness into 2026 per-square-foot ranges."
   }
 ] as const;
 
@@ -197,6 +208,19 @@ export default function AsphaltTonnagePage() {
           </div>
 
           <ContentCredentials path="/asphalt-tonnage-calculator" />
+
+          <DirectAnswer question="How many square feet does 1 ton of asphalt cover?">
+            <p>
+              At the standard <strong className="font-semibold text-zinc-950">145 lb/ft³</strong> hot-mix planning
+              density, <strong className="font-semibold text-zinc-950">1 U.S. short ton (2,000 lb)</strong> covers
+              about <strong className="font-semibold text-zinc-950">110 sq ft at 1.5&quot;</strong>,{" "}
+              <strong className="font-semibold text-zinc-950">83 sq ft at 2&quot;</strong>,{" "}
+              <strong className="font-semibold text-zinc-950">55 sq ft at 3&quot;</strong>, or{" "}
+              <strong className="font-semibold text-zinc-950">41 sq ft at 4&quot;</strong> compacted before waste. One
+              compacted cubic yard weighs ~3,915 lb (~1.96 short tons). Enter your area, depth, and 5%–10% waste
+              allowance below—or use the editable density converter for square yards and cubic yards.
+            </p>
+          </DirectAnswer>
 
           <AsphaltCalculator mode="tonnage" defaultValues={{ areaSqFt: 600, thicknessInches: 3, wastePercent: 7, region: "national" }} />
 

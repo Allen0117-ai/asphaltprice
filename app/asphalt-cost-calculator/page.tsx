@@ -2,21 +2,22 @@ import { CalculatorLandingPage, type CalculatorLandingPageConfig } from "@/compo
 import { buildMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Free asphalt cost calculator for tonnage, material price, installed cost, project type, thickness, waste, and local price per ton or tonne.";
+  "Estimate 2026 asphalt project cost by scope—new install, overlay, or tear-out replacement—with tonnage, material ($90–$140/ton), and installed ranges.";
 
 export const metadata = buildMetadata({
-  title: "Asphalt Cost Calculator | Material & Installed Price",
+  title: "Asphalt Cost Calculator (2026): Material & Installed Scope",
   description: pageDescription,
   path: "/asphalt-cost-calculator"
 });
 
 const config: CalculatorLandingPageConfig = {
   title: "Asphalt Cost Calculator",
-  eyebrow: "Material and installed cost",
-  description: pageDescription,
-  directAnswerQuestion: "How does an asphalt cost calculator estimate a project?",
+  eyebrow: "2026 Material & Installed Scope Estimator",
+  description:
+    "Compare material-only vs. installed asphalt budgets across three project scopes—new installation, resurfacing overlay, and full tear-out replacement—using 2026 regional ranges or your local plant rate.",
+  directAnswerQuestion: "How do I estimate total asphalt job cost in 2026?",
   directAnswer:
-    "Enter the paved area, compacted thickness, and project type to estimate the tons or tonnes needed, then see material and installed cost ranges. Choose new installation, overlay, or replacement because each involves different preparation. Local prices, drainage, base repairs, removal, access, and minimum-load charges can change the final price, so confirm the details with your supplier or contractor before ordering.",
+    "Multiply your paved square footage and compacted thickness into tons (145 lb/ft³ planning density + 5%–10% waste), then apply either a local plant rate ($85–$155/ton planning range) or an installed paving rate ($130–$240/ton planning range). Scope changes the total substantially: resurfacing an intact base typically runs lower than new construction, while full tear-out and disposal adds significant crew and haul cost. Confirm base work, drainage, and minimum-load fees before comparing written bids.",
   path: "/asphalt-cost-calculator",
   schemaName: "Asphalt Cost Calculator",
   calculatorMode: "asphalt",
@@ -80,9 +81,9 @@ const config: CalculatorLandingPageConfig = {
     }
   ],
   exampleRows: [
-    { label: "Small driveway", scope: "400 sq ft, 2.5-3 in", estimate: "Minimum crew or delivery charges may affect the price." },
-    { label: "Standard driveway", scope: "600-800 sq ft, 3 in", estimate: "A typical residential driveway size." },
-    { label: "Large pad or lane", scope: "1,000+ sq ft", estimate: "Compare per-ton material and installed per-sq-ft pricing." }
+    { label: "Overlay / resurface (800 sq ft @ 2\")", scope: "~10.3 tons (7% waste)", estimate: "National material: ~$930–$1,450; installed overlay planning band is typically ~25–30% below new paving." },
+    { label: "New installation (800 sq ft @ 3\")", scope: "~15.5 tons (7% waste)", estimate: "National material: ~$1,400–$2,170; installed surface planning band: ~$2,170–$3,410." },
+    { label: "Full replacement (800 sq ft @ 3\")", scope: "~15.5 tons + tear-out & disposal", estimate: "Expect ~25%+ above new surface paving once removal, haul-away, and spot base repairs are added." }
   ],
   quoteChecks: [
     "Ask whether the price is material-only, delivered, or fully installed.",

@@ -7,11 +7,11 @@ import { siteConfig } from "@/lib/site";
 
 const primaryNavItems = [
   { href: "/#calculator", label: "Calculator" },
-  { href: "/asphalt-cost-calculator", label: "Cost calculator" },
+  { href: "/asphalt-prices-by-state", label: "Price per ton" },
+  { href: "/asphalt-millings-calculator", label: "Millings" },
   { href: "/asphalt-driveway-cost-calculator", label: "Driveway cost" },
   { href: "/asphalt-tonnage-calculator", label: "Tonnage" },
-  { href: "/asphalt-prices-by-state", label: "State pricing" },
-  { href: "/how-much-asphalt-do-i-need", label: "How much asphalt" }
+  { href: "/asphalt-cost-guide", label: "Cost guide" }
 ] as const;
 
 export function SiteHeader() {
