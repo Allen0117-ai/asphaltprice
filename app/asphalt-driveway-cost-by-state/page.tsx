@@ -29,6 +29,10 @@ const breadcrumbs = [
   { label: "Asphalt Driveway Cost by State", href: path }
 ];
 
+const stateDetailLinks: Partial<Record<string, Route>> = {
+  Texas: "/asphalt-prices-by-state/texas" as Route
+};
+
 const regionalDrivewayBudgets: ReadonlyArray<{ region: RegionKey; label: string }> = [
   { region: "south", label: "South" },
   { region: "southCentral", label: "South Central" },
@@ -99,11 +103,11 @@ export default function AsphaltDrivewayCostByStatePage() {
         ]}
       />
 
-      <section className="px-4 py-12">
-        <div className="mx-auto max-w-6xl space-y-8">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
+        <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={breadcrumbs} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <MapPinned className="h-3.5 w-3.5" />
               2026 Installed Driveway Project Budgets
             </div>
@@ -206,11 +210,25 @@ export default function AsphaltDrivewayCostByStatePage() {
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {bucket.states.map((state) => (
-                          <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
-                            {state}
-                          </span>
-                        ))}
+                        {bucket.states.map((state) => {
+                          const detailHref = stateDetailLinks[state];
+                          if (detailHref) {
+                            return (
+                              <Link
+                                key={state}
+                                href={detailHref}
+                                className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950 transition-colors hover:bg-amber-100"
+                              >
+                                {state} →
+                              </Link>
+                            );
+                          }
+                          return (
+                            <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
+                              {state}
+                            </span>
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
@@ -222,7 +240,7 @@ export default function AsphaltDrivewayCostByStatePage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Quote comparison checklist by scope</h2>
             <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
-            <div className="overflow-x-auto rounded-lg border border-zinc-200">
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                   <tr>
@@ -256,8 +274,8 @@ export default function AsphaltDrivewayCostByStatePage() {
             </div>
           </section>
 
-          <Card className="border-zinc-200">
-            <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Card className="border-zinc-200 shadow-sm">
+            <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-2">
                 <WalletCards className="h-5 w-5 text-amber-600" />
                 <p className="text-base font-medium text-zinc-950">Price your exact driveway dimensions</p>
@@ -267,7 +285,7 @@ export default function AsphaltDrivewayCostByStatePage() {
               </div>
               <Link
                 href="/asphalt-driveway-cost-calculator"
-                className="inline-flex items-center gap-2 text-sm font-medium text-amber-700"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
               >
                 Open driveway calculator
                 <ArrowRight className="h-4 w-4" />
@@ -283,14 +301,20 @@ export default function AsphaltDrivewayCostByStatePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         Open page
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>

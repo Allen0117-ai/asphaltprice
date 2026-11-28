@@ -154,6 +154,12 @@ const searchPages: readonly SearchPage[] = [
     keywords: ["state", "near me", "price per ton", "cost per ton", "regional", "pricing"]
   },
   {
+    href: "/asphalt-prices-by-state/texas" as Route,
+    title: "Texas asphalt price per ton (2026)",
+    description: "South Central planning bands, 2026 Texas county bid sheets, driveway budgets, and TX quote checklist.",
+    keywords: ["texas", "tx", "dallas", "houston", "austin", "san antonio", "price per ton", "state", "grayson", "colorado county"]
+  },
+  {
     href: "/asphalt-driveway-cost-by-state" as Route,
     title: "Asphalt driveway cost by state",
     description: "Compare 2026 installed driveway budgets for 600–1,200 sq ft across U.S. regions.",
