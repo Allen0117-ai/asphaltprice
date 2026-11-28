@@ -24,6 +24,7 @@
 ## Pricing and quote guides
 - [Asphalt Cost Guide](https://www.asphaltprice.com/asphalt-cost-guide): Quantity formula, cost scope, waste, and quote terminology.
 - [Asphalt Prices by State](https://www.asphaltprice.com/asphalt-prices-by-state): 2026 U.S. regional per-ton planning bands, verified public plant price cards, local estimator, and quote request template.
+- [Texas Asphalt Price Per Ton (2026)](https://www.asphaltprice.com/asphalt-prices-by-state/texas): 2026 South Central planning bands, verified Grayson County and Colorado County TX bid tabulations, TxDOT reference, driveway budgets, and local quote checklist.
 - [Asphalt Driveway Cost by State](https://www.asphaltprice.com/asphalt-driveway-cost-by-state): 2026 installed residential driveway budgets (600–1,200 sq ft) across U.S. regions.
 - [Hot Mix Asphalt Cost Per Ton](https://www.asphaltprice.com/hot-mix-asphalt-cost-per-ton): HMA mix types and plant-pickup vs. delivered vs. installed pricing.
 - [Asphalt Price Per Yard](https://www.asphaltprice.com/asphalt-price-per-yard): Interactive cubic-yard to short-ton converter and 2026 material planning table.
@@ -37,7 +38,7 @@
 - Regional price bands are editorial starting assumptions, not live quotes, government price tables, or statistically representative state averages.
 - A current local supplier or contractor rate should replace a default band whenever available.
 - Final price can change because of mix, base repair, drainage, removal, access, minimum load, haul distance, permits, labor, season, tax, and cleanup.
-- Content and sources were last reviewed November 24, 2026.
+- Content and sources were last reviewed November 28, 2026.
 
 ## Primary source context
 - [FHWA asphalt pavement density research](https://www.fhwa.dot.gov/pavement/asphalt/pubs/hif20003.pdf): Explains density and how aggregate and compaction change unit weight.

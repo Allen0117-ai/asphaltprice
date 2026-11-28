@@ -95,7 +95,7 @@ export function StickySectionNav({
   }
 
   return (
-    <nav aria-label={title} className={cn("sticky top-16 z-20", className)}>
+    <nav aria-label={title} className={cn("sticky top-[65px] z-20 lg:top-[73px]", className)}>
       <div className="rounded-xl border border-zinc-200 bg-white/95 px-3 py-3 shadow-sm backdrop-blur sm:px-4">
         <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
           <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />

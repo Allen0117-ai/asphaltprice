@@ -26,7 +26,7 @@ export function AsphaltUnitConverter() {
   );
 
   return (
-    <section id="weight" className="scroll-mt-24 space-y-5">
+    <section id="weight" className="scroll-mt-44 space-y-5">
       <div className="max-w-3xl">
         <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
           <Scale className="h-4 w-4" />
@@ -39,7 +39,8 @@ export function AsphaltUnitConverter() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
-        <Card className="border-zinc-200">
+        <Card className="relative overflow-hidden border-zinc-200 shadow-soft">
+          <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
           <CardContent className="grid gap-4 pt-6 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="conversion-density">Asphalt density (lb/ft³)</Label>
@@ -60,7 +61,8 @@ export function AsphaltUnitConverter() {
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-950 bg-zinc-950 text-white">
+        <Card className="relative overflow-hidden border-zinc-950 bg-zinc-950 text-white shadow-soft">
+          <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
           <CardContent className="space-y-4 pt-6" aria-live="polite">
             <p className="text-xs uppercase tracking-[0.18em] text-zinc-400">Conversion results</p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">

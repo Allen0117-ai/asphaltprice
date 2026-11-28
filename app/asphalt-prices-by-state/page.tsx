@@ -97,6 +97,10 @@ const breadcrumbs = [
   { label: "Asphalt Price Per Ton by State", href: "/asphalt-prices-by-state" }
 ];
 
+const stateDetailLinks: Partial<Record<string, Route>> = {
+  Texas: "/asphalt-prices-by-state/texas" as Route
+};
+
 const whyPricesVary = [
   {
     title: "Local plant pricing",
@@ -203,11 +207,11 @@ export default function AsphaltPricesByStatePage() {
         ]}
       />
 
-      <section className="px-4 py-12">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
         <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={breadcrumbs} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <MapPinned className="h-3.5 w-3.5" />
               2026 U.S. Per-Ton Pricing &amp; Local Quote Guide
             </div>
@@ -324,16 +328,18 @@ export default function AsphaltPricesByStatePage() {
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <Card className="border-zinc-200">
-                <CardContent className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Plant pickup example</p>
-                  <h3 className="font-semibold text-zinc-950">Vermont: $80–$89/ton at the plant</h3>
-                  <p className="text-sm leading-6 text-zinc-600">
-                    Pike Industries lists $80–$89 per ton for standard 3/8-inch surface mix at its listed Vermont
-                    plants, effective April 1, 2026. Prices are material-only at the plant and subject to change.
-                  </p>
+              <Card className="h-full border-zinc-200">
+                <CardContent className="flex h-full flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Plant pickup example</p>
+                    <h3 className="font-semibold text-zinc-950">Vermont: $80–$89/ton at the plant</h3>
+                    <p className="text-sm leading-6 text-zinc-600">
+                      Pike Industries lists $80–$89 per ton for standard 3/8-inch surface mix at its listed Vermont
+                      plants, effective April 1, 2026. Prices are material-only at the plant and subject to change.
+                    </p>
+                  </div>
                   <a
-                    className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4"
+                    className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4 hover:text-amber-900"
                     href="https://pikeindustries.com/wp-content/uploads/2025/04/2026-HMA-Price-Cards-VT.pdf"
                     target="_blank"
                     rel="noreferrer"
@@ -342,23 +348,36 @@ export default function AsphaltPricesByStatePage() {
                   </a>
                 </CardContent>
               </Card>
-              <Card className="border-zinc-200">
-                <CardContent className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Delivered bid example</p>
-                  <h3 className="font-semibold text-zinc-950">Grayson County, TX: $91–$109.75/ton delivered</h3>
-                  <p className="text-sm leading-6 text-zinc-600">
-                    The county&apos;s 2026 bid tabulation lists $91–$109.75 per ton for hot mix/hot lay delivered to its
-                    Sherman precinct from three bidders. Public municipal bids use bulk terms and are not residential
-                    quotes.
-                  </p>
-                  <a
-                    className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4"
-                    href="https://www.co.grayson.tx.us/page/open/3539/0/2026-03%20ASPHALT%20MATERIALS%20BID%20TABULATION%20-%20STATUS%20CLOSED"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View the 2026 county bid tabulation
-                  </a>
+              <Card className="h-full border-zinc-200">
+                <CardContent className="flex h-full flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">Delivered bid example</p>
+                    <h3 className="font-semibold text-zinc-950">Grayson County, TX: $91–$109.75/ton delivered</h3>
+                    <p className="text-sm leading-6 text-zinc-600">
+                      The county&apos;s 2026 bid tabulation lists $91–$109.75 per ton for hot mix/hot lay delivered to its
+                      Sherman precinct from three bidders. Public municipal bids use bulk terms and are not residential
+                      quotes.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <a
+                      className="inline-block text-sm font-medium text-amber-800 underline underline-offset-4 hover:text-amber-900"
+                      href="https://www.co.grayson.tx.us/page/open/3539/0/2026-03%20ASPHALT%20MATERIALS%20BID%20TABULATION%20-%20STATUS%20CLOSED"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View the 2026 county bid tabulation
+                    </a>
+                    <p>
+                      <Link
+                        href="/asphalt-prices-by-state/texas"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 hover:text-amber-900"
+                      >
+                        See full 2026 Texas asphalt price guide
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
             </div>
@@ -395,11 +414,25 @@ export default function AsphaltPricesByStatePage() {
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {bucket.states.map((state) => (
-                          <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
-                            {state}
-                          </span>
-                        ))}
+                        {bucket.states.map((state) => {
+                          const detailHref = stateDetailLinks[state];
+                          if (detailHref) {
+                            return (
+                              <Link
+                                key={state}
+                                href={detailHref}
+                                className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950 transition-colors hover:bg-amber-100"
+                              >
+                                {state} →
+                              </Link>
+                            );
+                          }
+                          return (
+                            <span key={state} className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
+                              {state}
+                            </span>
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
@@ -498,14 +531,20 @@ Please itemize the mix and material price per ton, minimum load, delivery and fu
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         Open page
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>

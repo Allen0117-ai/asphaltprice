@@ -111,11 +111,11 @@ export default function TarAndChipDrivewayCostCalculatorPage() {
         ]}
       />
 
-      <section className="px-4 py-12">
-        <div className="mx-auto max-w-5xl space-y-8">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
+        <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={breadcrumbs} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <Layers3 className="h-3.5 w-3.5" />
               Chip seal planning
             </div>
@@ -145,14 +145,22 @@ export default function TarAndChipDrivewayCostCalculatorPage() {
             </p>
           </DirectAnswer>
 
-          <section className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-zinc-700">
-            <h2 className="text-lg font-semibold text-zinc-950">Chip seal driveway cost per square foot</h2>
+          <section className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm leading-7 text-zinc-700 shadow-sm sm:p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">2026 Published Benchmark</p>
+            <h2 className="mt-2 text-lg font-semibold text-zinc-950">Chip seal driveway cost per square foot</h2>
             <p className="mt-2">
               HomeGuide&apos;s December 2025 guide reports $2–$5 per square foot for driveway installation and $1–$3
               for resurfacing. These are published estimates, not local quotes; scope, project size, coats, base
               condition, and location affect the price. Its guide does not establish what every quote includes.
             </p>
-            <a href="https://homeguide.com/costs/tar-and-chip-driveway-cost" className="mt-2 inline-block font-medium text-amber-800 underline underline-offset-4">Read HomeGuide&apos;s price guide</a>
+            <a
+              href="https://homeguide.com/costs/tar-and-chip-driveway-cost"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-block font-medium text-amber-800 underline underline-offset-4 hover:text-amber-900"
+            >
+              Read HomeGuide&apos;s price guide
+            </a>
           </section>
 
           <TarChipCostCalculator />
@@ -171,7 +179,7 @@ export default function TarAndChipDrivewayCostCalculatorPage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Tar and chip versus hot mix asphalt</h2>
             <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
-            <div className="overflow-x-auto rounded-lg border border-zinc-200">
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500"><tr><th className="px-4 py-3 font-medium">Question</th><th className="px-4 py-3 font-medium">Tar and chip</th><th className="px-4 py-3 font-medium">Hot mix asphalt</th></tr></thead>
                 <tbody className="divide-y divide-zinc-200 text-zinc-600">
@@ -231,14 +239,20 @@ export default function TarAndChipDrivewayCostCalculatorPage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         Open page
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>

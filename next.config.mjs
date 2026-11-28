@@ -46,6 +46,51 @@ const nextConfig = {
         permanent: true
       },
       {
+        source: "/asphalt-driveway-cost-calculator-0",
+        destination: "https://www.asphaltprice.com/asphalt-driveway-cost-calculator",
+        permanent: true
+      },
+      {
+        source: "/asphalt-tonnage-calculator-1",
+        destination: "https://www.asphaltprice.com/asphalt-tonnage-calculator",
+        permanent: true
+      },
+      {
+        source: "/how-much-asphalt-do-i-need-2",
+        destination: "https://www.asphaltprice.com/how-much-asphalt-do-i-need",
+        permanent: true
+      },
+      {
+        source: "/driveway-cost-calculator-4",
+        destination: "https://www.asphaltprice.com/driveway-cost-calculator",
+        permanent: true
+      },
+      {
+        source: "/parking-lot-paving-cost-calculator-5",
+        destination: "https://www.asphaltprice.com/parking-lot-paving-cost-calculator",
+        permanent: true
+      },
+      {
+        source: "/blacktop-driveway-cost-estimator-6",
+        destination: "https://www.asphaltprice.com/asphalt-driveway-cost-calculator",
+        permanent: true
+      },
+      {
+        source: "/asphalt-cost-per-square-foot-7",
+        destination: "https://www.asphaltprice.com/asphalt-cost-per-square-foot",
+        permanent: true
+      },
+      {
+        source: "/hot-mix-asphalt-cost-per-ton-8",
+        destination: "https://www.asphaltprice.com/hot-mix-asphalt-cost-per-ton",
+        permanent: true
+      },
+      {
+        source: "/tar-and-chip-driveway-cost-calculator-9",
+        destination: "https://www.asphaltprice.com/tar-and-chip-driveway-cost-calculator",
+        permanent: true
+      },
+      {
         source: "/:path*",
         has: [
           {

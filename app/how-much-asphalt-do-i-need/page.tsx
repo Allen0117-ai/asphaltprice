@@ -141,15 +141,15 @@ export default function HowMuchAsphaltPage() {
         ]}
       />
 
-      <section className="px-4 py-12">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
         <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={breadcrumbs} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <Ruler className="h-3.5 w-3.5" />
               Beginner measuring guide
             </div>
-            <h1 className="text-4xl font-semibold text-zinc-950 sm:text-5xl">How Much Asphalt Do I Need?</h1>
+            <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">How Much Asphalt Do I Need?</h1>
             <p className="text-lg leading-8 text-zinc-600">
               Use this as a plain-English order guide: measure the paved area, choose a thickness, add waste, and turn
               the result into a safer asphalt order amount.
@@ -174,19 +174,20 @@ export default function HowMuchAsphaltPage() {
 
           <AsphaltCalculator
             mode="tonnage"
+            className="scroll-mt-44"
             defaultValues={{ areaSqFt: 500, thicknessInches: 3, wastePercent: 7, region: "national" }}
           />
 
           <section className="space-y-4">
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-2xl font-semibold text-zinc-950">Quick area-to-tons asphalt lookup chart (incl. 7% waste)</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Quick area-to-tons asphalt lookup chart (incl. 7% waste)</h2>
               <p className="text-sm leading-7 text-zinc-600">
                 Planning estimates at 145 lb/ft³ compacted density with a 7% waste buffer. Confirm mix density and truck
                 minimums with your local asphalt plant before ordering.
               </p>
             </div>
             <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
-            <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
               <table className="w-full min-w-[600px] text-left text-sm">
                 <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                   <tr>
@@ -215,33 +216,34 @@ export default function HowMuchAsphaltPage() {
             </div>
           </section>
 
-          <section id="quick-answer" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.6fr)]">
+          <section id="quick-answer" className="scroll-mt-44 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.6fr)]">
             <div className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
-              <p className="text-sm font-semibold uppercase text-zinc-500">Quick answer</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Quick answer</p>
               <div className="space-y-3 text-sm leading-7 text-zinc-600">
                 <p>
                   Asphalt amount starts with volume: square feet times thickness. Then convert that volume into weight
                   and add waste so the order has room for real jobsite conditions.
                 </p>
-                <p className="rounded-lg bg-zinc-50 p-4 font-medium text-zinc-800">
-                  Area x thickness in feet x 145 lb/ft3 / 2,000 = estimated tons before waste.
+                <p className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 font-medium text-zinc-800">
+                  Area × thickness in feet × 145 lb/ft³ ÷ 2,000 = estimated tons before waste.
                 </p>
               </div>
             </div>
 
-            <Card className="border-zinc-200 bg-zinc-950 text-white">
-              <CardContent className="space-y-3">
-                <p className="text-sm font-semibold uppercase text-amber-200">Example</p>
+            <Card className="relative overflow-hidden border-zinc-950 bg-zinc-950 text-white shadow-soft">
+              <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
+              <CardContent className="space-y-3 pt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Example</p>
                 <p className="text-2xl font-semibold">500 sq ft at 3 inches</p>
                 <p className="text-sm leading-6 text-zinc-200">
-                  500 x 0.25 x 145 / 2,000 = about 9.1 tons before waste. With 7% waste, plan around 9.7 tons.
+                  500 × 0.25 × 145 ÷ 2,000 = about 9.1 tons before waste. With 7% waste, plan around 9.7 tons.
                 </p>
               </CardContent>
             </Card>
           </section>
 
-          <section id="steps" className="scroll-mt-24 space-y-4">
-            <h2 className="text-2xl font-semibold text-zinc-950">Step-by-step order guide</h2>
+          <section id="steps" className="scroll-mt-44 space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Step-by-step order guide</h2>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {guideSteps.map((item, index) => {
                 const Icon = item.icon;
@@ -266,9 +268,9 @@ export default function HowMuchAsphaltPage() {
             </div>
           </section>
 
-          <section id="waste" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)]">
+          <section id="waste" className="scroll-mt-44 grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)]">
             <div className="space-y-4">
-              <h2 className="text-2xl font-semibold text-zinc-950">Choose a waste percentage</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Choose a waste percentage</h2>
               <p className="text-sm leading-7 text-zinc-600">
                 Waste is not a trick number. It covers small measuring differences, edge work, material left in the
                 truck, and changes made during placement.
@@ -289,18 +291,24 @@ export default function HowMuchAsphaltPage() {
             </div>
           </section>
 
-          <section id="related-tools" className="scroll-mt-24 space-y-4">
-            <h2 className="text-2xl font-semibold text-zinc-950">After you know the amount</h2>
+          <section id="related-tools" className="scroll-mt-44 space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">After you know the amount</h2>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         Open page
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>
@@ -309,8 +317,8 @@ export default function HowMuchAsphaltPage() {
             </div>
           </section>
 
-          <section id="faq" className="scroll-mt-24 space-y-4">
-            <h2 className="text-2xl font-semibold text-zinc-950">Common questions</h2>
+          <section id="faq" className="scroll-mt-44 space-y-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Common questions</h2>
             <FaqAccordion items={faqs} defaultOpenIndex={0} />
           </section>
 

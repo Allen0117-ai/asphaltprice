@@ -192,11 +192,11 @@ export default function AsphaltTonnagePage() {
         ]}
       />
 
-      <section className="px-4 py-12">
-        <div className="mx-auto max-w-6xl space-y-8">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
+        <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={breadcrumbs} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <Scale className="h-3.5 w-3.5" />
               Tonnage first
             </div>
@@ -256,7 +256,7 @@ export default function AsphaltTonnagePage() {
             ))}
           </div>
 
-          <section id="measure" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
+          <section id="measure" className="scroll-mt-44 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
                 <BookOpen className="h-4 w-4" />
@@ -284,7 +284,7 @@ export default function AsphaltTonnagePage() {
             </Card>
           </section>
 
-          <section id="thickness" className="scroll-mt-24 space-y-5">
+          <section id="thickness" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl">
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Pick the thickness you really need</h2>
               <p className="mt-3 text-sm leading-7 text-zinc-600">
@@ -304,7 +304,7 @@ export default function AsphaltTonnagePage() {
             </div>
           </section>
 
-          <section id="extra" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
+          <section id="extra" className="scroll-mt-44 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
             <div className="space-y-4">
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">How much extra asphalt to buy</h2>
               <div className="space-y-3 text-sm leading-7 text-zinc-600">
@@ -329,7 +329,7 @@ export default function AsphaltTonnagePage() {
             </Card>
           </section>
 
-          <section id="units" className="scroll-mt-24 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
+          <section id="units" className="scroll-mt-44 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-700">
                 <Scale className="h-4 w-4" />
@@ -368,7 +368,7 @@ export default function AsphaltTonnagePage() {
 
           <AsphaltUnitConverter />
 
-          <section id="related-tools" className="scroll-mt-24 space-y-5">
+          <section id="related-tools" className="scroll-mt-44 space-y-5">
             <div className="max-w-3xl">
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Related calculators</h2>
               <p className="mt-3 text-sm leading-7 text-zinc-600">
@@ -377,14 +377,20 @@ export default function AsphaltTonnagePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         Open page
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>
@@ -393,7 +399,7 @@ export default function AsphaltTonnagePage() {
             </div>
           </section>
 
-          <section id="faq" className="scroll-mt-24 space-y-4">
+          <section id="faq" className="scroll-mt-44 space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">Common questions</h2>
             <FaqAccordion items={faqs} defaultOpenIndex={0} />
           </section>

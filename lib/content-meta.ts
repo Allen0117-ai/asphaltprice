@@ -15,6 +15,7 @@ const firstPublishedAt = "2026-05-11";
 const currentReviewDate = "2026-08-05";
 const latestReviewDate = "2026-08-12";
 const batchReviewDate = "2026-11-24";
+const texasReleaseDate = "2026-11-28";
 
 const contentDatesByPath: Record<string, ContentDates> = {
   "/": { publishedAt: firstPublishedAt, modifiedAt: batchReviewDate },
@@ -43,10 +44,11 @@ const contentDatesByPath: Record<string, ContentDates> = {
   "/tarmac-calculator": { publishedAt: "2026-05-31", modifiedAt: batchReviewDate },
   "/hot-mix-asphalt-cost-per-ton": { publishedAt: "2026-05-22", modifiedAt: batchReviewDate },
   "/asphalt-price-per-yard": { publishedAt: "2026-05-15", modifiedAt: batchReviewDate },
-  "/asphalt-driveway-cost-by-state": { publishedAt: "2026-05-15", modifiedAt: batchReviewDate },
+  "/asphalt-driveway-cost-by-state": { publishedAt: "2026-05-15", modifiedAt: texasReleaseDate },
   "/tar-and-chip-driveway-cost-calculator": { publishedAt: "2026-05-22", modifiedAt: batchReviewDate },
   "/asphalt-cost-guide": { publishedAt: firstPublishedAt, modifiedAt: batchReviewDate },
-  "/asphalt-prices-by-state": { publishedAt: firstPublishedAt, modifiedAt: batchReviewDate },
+  "/asphalt-prices-by-state": { publishedAt: firstPublishedAt, modifiedAt: texasReleaseDate },
+  "/asphalt-prices-by-state/texas": { publishedAt: texasReleaseDate, modifiedAt: texasReleaseDate },
   "/how-much-asphalt-do-i-need": { publishedAt: firstPublishedAt, modifiedAt: batchReviewDate },
   "/asphalt-contractor-guide": { publishedAt: firstPublishedAt, modifiedAt: batchReviewDate },
   "/asphalt-cost-per-square-foot": { publishedAt: "2026-05-22", modifiedAt: batchReviewDate }

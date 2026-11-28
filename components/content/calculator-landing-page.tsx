@@ -94,11 +94,11 @@ export function CalculatorLandingPage({
     <>
       <StructuredData data={schemas} />
 
-      <section className="px-4 py-12">
-        <div className="mx-auto max-w-6xl space-y-9">
+      <section className="px-4 pb-12 pt-6 sm:pt-8 lg:pt-10">
+        <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-3xl space-y-4">
             <Breadcrumbs items={config.breadcrumbs.map((item) => ({ label: item.title, href: item.href }))} />
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950">
               <Calculator className="h-3.5 w-3.5" />
               {config.eyebrow}
             </div>
@@ -152,9 +152,9 @@ export function CalculatorLandingPage({
                 <MapPin className="h-4 w-4" />
                 Example projects
               </div>
-              <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
-              <div className="overflow-x-auto rounded-lg border border-zinc-200">
-                <table className="w-full min-w-[640px] text-left text-sm">
+            <p className="text-xs text-zinc-500 sm:hidden">Swipe the table left or right to see every column.</p>
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
+              <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-zinc-50 text-xs uppercase tracking-[0.14em] text-zinc-500">
                     <tr>
                       <th className="px-4 py-3 font-medium">Project</th>
@@ -183,13 +183,13 @@ export function CalculatorLandingPage({
                 Quote checklist
               </div>
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950">What to confirm before requesting quotes</h2>
-              <ul className="space-y-2 text-sm leading-6 text-zinc-600">
+              <ul className="list-disc space-y-2.5 pl-5 text-sm leading-6 text-zinc-600">
                 {config.quoteChecks.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
-            <Card className="border-zinc-200">
+            <Card className="h-full border-zinc-200">
               <CardContent className="space-y-3">
                 <p className="text-base font-medium text-zinc-950">When you request quotes</p>
                 <p className="text-sm leading-6 text-zinc-600">
@@ -208,14 +208,20 @@ export function CalculatorLandingPage({
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {config.relatedPages.map((item) => (
-                <Link key={item.href} href={item.href as Route}>
-                  <Card className="h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
-                    <CardContent className="space-y-3">
-                      <p className="text-base font-medium text-zinc-950">{item.title}</p>
-                      <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  className="block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+                >
+                  <Card className="group h-full border-zinc-200 transition-colors hover:border-zinc-300 hover:bg-zinc-50">
+                    <CardContent className="flex h-full flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <p className="text-base font-medium text-zinc-950">{item.title}</p>
+                        <p className="text-sm leading-6 text-zinc-600">{item.text}</p>
+                      </div>
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-amber-700">
                         View tool
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </CardContent>
                   </Card>

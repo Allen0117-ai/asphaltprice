@@ -23,6 +23,7 @@ const toolLinks = [
 
 const guideLinks = [
   { href: "/asphalt-prices-by-state", label: "Asphalt price per ton by state" },
+  { href: "/asphalt-prices-by-state/texas", label: "Texas asphalt prices" },
   { href: "/asphalt-driveway-cost-by-state", label: "Driveway cost by state" },
   { href: "/hot-mix-asphalt-cost-per-ton", label: "Hot mix asphalt per ton" },
   { href: "/asphalt-price-per-yard", label: "Asphalt price per yard" },
