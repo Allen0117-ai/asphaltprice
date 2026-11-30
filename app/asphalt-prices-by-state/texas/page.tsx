@@ -84,7 +84,7 @@ const publicBidRows = [
     mix: "Hot Mix / Hot Lay",
     pickup: "$81.00 – $96.75 / ton",
     delivered: "$91.00 – $114.75 / ton",
-    notes: "3 bidders across Sherman, Denison, Whitesboro, Pottsboro & Gordonville (<20–52 mi haul; 12–22 ton mins)."
+    notes: "3 bidders across Sherman, Denison, Whitesboro, Pottsboro & Gordonville (<20–52 mi haul). Reynolds and Austin Asphalt listed delivery minimums of 12 and 22 short tons, respectively. RK Hall left its delivery minimum blank."
   },
   {
     source: "Grayson County, TX (North TX · 2026-03 Tabulation)",
