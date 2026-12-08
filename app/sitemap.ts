@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import { getContentDates } from "@/lib/content-meta";
 import { siteConfig } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const routes = [
   "/",
   "/asphalt-contractor-guide",

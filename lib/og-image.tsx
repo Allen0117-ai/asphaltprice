@@ -1,19 +1,8 @@
 import { ImageResponse } from "next/og";
 
-import { siteConfig } from "@/lib/site";
+import { siteConfig } from "./site";
 
-export const runtime = "nodejs";
-
-function cleanText(value: string | null, fallback: string, maxLength: number) {
-  const normalized = value?.replace(/[\u0000-\u001f\u007f]/g, "").trim();
-  return (normalized || fallback).slice(0, maxLength);
-}
-
-export function GET(request: Request) {
-  const url = new URL(request.url);
-  const title = cleanText(url.searchParams.get("title"), siteConfig.name, 90);
-  const path = cleanText(url.searchParams.get("path"), "/", 80);
-
+export function renderOgImage(title: string, path: string) {
   return new ImageResponse(
     (
       <div
