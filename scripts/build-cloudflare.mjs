@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
@@ -7,6 +7,7 @@ import { renderOgImage } from "../lib/og-image.tsx";
 import { ogAssetPath, readOgImageQuery } from "../lib/og-image-url.ts";
 import { siteConfig } from "../lib/site.ts";
 import { redirects, securityHeaders } from "../site-routing.mjs";
+import { legacyIconAssetPath, legacyIconQuality, legacyIconWidths } from "../cloudflare/legacy-icon.mjs";
 
 const require = createRequire(import.meta.url);
 const output = "out";
@@ -62,6 +63,25 @@ async function exportOgImages(files) {
   }
 }
 
+async function exportLegacyIcons() {
+  const { optimizeImage } = require("next/dist/server/image-optimizer.js");
+  const buffer = readFileSync(join(output, siteConfig.icon.slice(1)));
+
+  for (const width of legacyIconWidths) {
+    for (const format of ["png", "webp"]) {
+      const file = join(output, legacyIconAssetPath(width, format));
+      const resized = await optimizeImage({
+        buffer,
+        contentType: `image/${format}`,
+        width: Number(width),
+        quality: Number(legacyIconQuality)
+      });
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, resized);
+    }
+  }
+}
+
 function writeRoutingFiles() {
   const headerLines = securityHeaders(false).map(({ key, value }) => `  ${key}: ${value}`);
   writeFileSync(join(output, "_headers"), [
@@ -87,6 +107,8 @@ function writeRoutingFiles() {
 
 async function main() {
   exportNext();
+  rmSync(join(output, "_not-found.txt"), { force: true });
+  rmSync(join(output, "_not-found"), { recursive: true, force: true });
   const files = readdirSync(output, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => join(entry.parentPath, entry.name).slice(output.length + 1));
@@ -94,6 +116,7 @@ async function main() {
     if (!files.includes(required)) throw new Error(`Missing required asset: ${required}`);
   }
   await exportOgImages(files);
+  await exportLegacyIcons();
   writeRoutingFiles();
 
   const assets = readdirSync(output, { recursive: true, withFileTypes: true })

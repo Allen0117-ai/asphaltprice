@@ -9,9 +9,9 @@
     "directory": "./out",
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page",
+    "not_found_handling": "none",
     "run_worker_first": [
-      "/og", "/og/",
+      "/og", "/og/", "/_next/image", "/_next/image/",
       "/404", "/404/", "/404.html", "/404/index", "/404/index.html",
       "/_not-found", "/_not-found/", "/_not-found.html", "/_not-found/index", "/_not-found/index.html"
     ]
