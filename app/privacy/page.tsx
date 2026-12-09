@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
+import { ga4MeasurementId } from "@/lib/analytics";
 import { buildMetadata, breadcrumbSchema, webPageSchema } from "@/lib/seo";
 
 const path = "/privacy";
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl space-y-6">
           <Breadcrumbs items={breadcrumbs} />
           <h1 className="text-4xl font-semibold tracking-tight text-zinc-950">Privacy Policy</h1>
-          <p className="text-sm text-zinc-500">Last updated: August 5, 2026</p>
+          <p className="text-sm text-zinc-500">Last updated: {ga4MeasurementId ? "December 9, 2026" : "August 5, 2026"}</p>
 
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-zinc-950">Overview</h2>
@@ -57,9 +58,25 @@ export default function PrivacyPage() {
 
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-zinc-950">Analytics, ads, and cookies</h2>
-            <p className="text-base leading-7 text-zinc-600">
-              This site does not currently use account tracking, contact forms, advertising scripts, or cookie-based tools.
-            </p>
+            {ga4MeasurementId ? (
+              <>
+                <p className="text-base leading-7 text-zinc-600">
+                  We use Google Analytics to understand how visitors use the site. Google can receive page addresses,
+                  referring pages, browser and device information, and approximate location. We use this information for
+                  site statistics and keep Google Analytics advertising features turned off.
+                </p>
+                <p className="text-base leading-7 text-zinc-600">
+                  In the European Economic Area, the United Kingdom, and Switzerland, analytics cookies are off until
+                  you allow them. Elsewhere, they are allowed by default. You can decline or withdraw your choice anytime
+                  using Analytics settings in the footer. We save your choice in your browser. Google may still receive
+                  limited measurements without analytics cookies when they are off.
+                </p>
+              </>
+            ) : (
+              <p className="text-base leading-7 text-zinc-600">
+                This site does not currently use account tracking, contact forms, advertising scripts, or cookie-based tools.
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
