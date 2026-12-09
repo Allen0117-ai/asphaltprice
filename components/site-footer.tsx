@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import { siteConfig } from "@/lib/site";
 
 const toolLinks = [
@@ -45,7 +46,7 @@ const footerLinks = [
   { href: "/contact", label: "Contact" }
 ] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ analyticsEnabled }: { analyticsEnabled: boolean }) {
   return (
     <footer className="border-t border-zinc-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-10">
@@ -108,6 +109,7 @@ export function SiteFooter() {
                   {item.label}
                 </Link>
               ))}
+              {analyticsEnabled && <AnalyticsConsent />}
             </div>
           </nav>
         </div>

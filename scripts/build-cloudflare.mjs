@@ -6,20 +6,20 @@ import { dirname, join } from "node:path";
 import { renderOgImage } from "../lib/og-image.tsx";
 import { ogAssetPath, readOgImageQuery } from "../lib/og-image-url.ts";
 import { siteConfig } from "../lib/site.ts";
-import { redirects, securityHeaders } from "../site-routing.mjs";
+import { ga4BuildVariable, getGa4MeasurementId, redirects, securityHeaders } from "../site-routing.mjs";
 import { legacyIconAssetPath, legacyIconQuality, legacyIconWidths } from "../cloudflare/legacy-icon.mjs";
 
 const require = createRequire(import.meta.url);
 const output = "out";
 
-function exportNext() {
+function exportNext(ga4MeasurementId) {
   const dotenvFiles = [".env", ".env.local", ".env.production", ".env.production.local"];
   const unexpectedConfig = [
     ...dotenvFiles.filter((file) => existsSync(file)),
-    ...Object.keys(process.env).filter((name) => name.startsWith("NEXT_PUBLIC_"))
+    ...Object.keys(process.env).filter((name) => name.startsWith("NEXT_PUBLIC_") && name !== ga4BuildVariable)
   ];
   if (unexpectedConfig.length) {
-    throw new Error(`This site needs no public build settings. Remove these from the export environment: ${unexpectedConfig.join(", ")}`);
+    throw new Error(`Remove unsupported settings from the export environment: ${unexpectedConfig.join(", ")}`);
   }
 
   const build = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build"], {
@@ -30,7 +30,8 @@ function exportNext() {
       TMPDIR: process.env.TMPDIR,
       CI: "1",
       NEXT_TELEMETRY_DISABLED: "1",
-      ASPHALT_STATIC_EXPORT: "1"
+      ASPHALT_STATIC_EXPORT: "1",
+      ...(ga4MeasurementId ? { [ga4BuildVariable]: ga4MeasurementId } : {})
     }
   });
   if (build.error) throw build.error;
@@ -82,8 +83,8 @@ async function exportLegacyIcons() {
   }
 }
 
-function writeRoutingFiles() {
-  const headerLines = securityHeaders(false).map(({ key, value }) => `  ${key}: ${value}`);
+function writeRoutingFiles(ga4Enabled) {
+  const headerLines = securityHeaders(false, ga4Enabled).map(({ key, value }) => `  ${key}: ${value}`);
   writeFileSync(join(output, "_headers"), [
     "/*",
     ...headerLines,
@@ -106,7 +107,8 @@ function writeRoutingFiles() {
 }
 
 async function main() {
-  exportNext();
+  const ga4MeasurementId = getGa4MeasurementId();
+  exportNext(ga4MeasurementId);
   rmSync(join(output, "_not-found.txt"), { force: true });
   rmSync(join(output, "_not-found"), { recursive: true, force: true });
   const files = readdirSync(output, { recursive: true, withFileTypes: true })
@@ -117,7 +119,7 @@ async function main() {
   }
   await exportOgImages(files);
   await exportLegacyIcons();
-  writeRoutingFiles();
+  writeRoutingFiles(Boolean(ga4MeasurementId));
 
   const assets = readdirSync(output, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !["_headers", "_redirects"].includes(entry.name));

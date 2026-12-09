@@ -1,6 +1,7 @@
-import { securityHeaders, redirects } from "./site-routing.mjs";
+import { getGa4MeasurementId, securityHeaders, redirects } from "./site-routing.mjs";
 
 const staticExport = process.env.ASPHALT_STATIC_EXPORT === "1";
+const ga4Enabled = Boolean(getGa4MeasurementId());
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -18,7 +19,7 @@ const nextConfig = {
         async headers() {
           return [{
             source: "/:path*",
-            headers: securityHeaders(process.env.NODE_ENV !== "production")
+            headers: securityHeaders(process.env.NODE_ENV !== "production", ga4Enabled)
           }];
         },
         async redirects() {

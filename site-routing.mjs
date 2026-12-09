@@ -1,11 +1,24 @@
-export function securityHeaders(isDevelopment) {
+export const ga4BuildVariable = "NEXT_PUBLIC_GA4_MEASUREMENT_ID";
+
+export function getGa4MeasurementId(environment = process.env) {
+  const id = environment[ga4BuildVariable];
+  if (!id) return undefined;
+  if (!/^G-[A-Z0-9]{10}$/.test(id) || id.length !== 12) {
+    throw new Error(`${ga4BuildVariable} must be a GA4 measurement ID (G- followed by 10 uppercase letters or digits).`);
+  }
+  return id;
+}
+
+export function securityHeaders(isDevelopment, ga4Enabled = false) {
+  const ga4Tag = ga4Enabled ? " https://www.googletagmanager.com" : "";
+  const ga4Collect = ga4Enabled ? " https://*.google-analytics.com" : "";
   const contentSecurityPolicy = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}${ga4Tag}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${ga4Tag}${ga4Collect}`,
     "font-src 'self' data:",
-    `connect-src 'self'${isDevelopment ? " ws: wss:" : ""}`,
+    `connect-src 'self'${isDevelopment ? " ws: wss:" : ""}${ga4Tag}${ga4Collect}${ga4Enabled ? " https://www.google.com" : ""}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
