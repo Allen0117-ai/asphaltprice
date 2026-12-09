@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
+import { AnalyticsPageViews } from "@/components/analytics-page-views";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { createAnalyticsBootstrap, ga4MeasurementId } from "@/lib/analytics";
@@ -58,10 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <Script id="asphaltprice-ga4-consent" strategy="beforeInteractive">
               {createAnalyticsBootstrap(ga4MeasurementId)}
             </Script>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}
-              strategy="afterInteractive"
-            />
+            <AnalyticsPageViews measurementId={ga4MeasurementId} />
           </>
         )}
         <SiteHeader />

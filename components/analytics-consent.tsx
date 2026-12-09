@@ -5,15 +5,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { analyticsConsentEvent, type AnalyticsChoice } from "@/lib/analytics";
 
-declare global {
-  interface Window {
-    asphaltAnalytics?: {
-      getChoice(): AnalyticsChoice | null;
-      setChoice(choice: AnalyticsChoice): void;
-    };
-  }
-}
-
 function subscribe(onChange: () => void) {
   window.addEventListener(analyticsConsentEvent, onChange);
   return () => window.removeEventListener(analyticsConsentEvent, onChange);
