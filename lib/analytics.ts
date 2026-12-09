@@ -54,7 +54,11 @@ export function createAnalyticsBootstrap(measurementId: string) {
     function trackPageView(pathname) {
       const pageLocation = canonicalLocation(pathname);
       if (pageLocation === previousLocation) return;
-      const page = { page_location: pageLocation, page_referrer: previousLocation || entryReferrer };
+      const page = {
+        page_location: pageLocation,
+        page_referrer: previousLocation || entryReferrer,
+        page_title: document.title
+      };
       previousLocation = pageLocation;
       if (pendingPages) pendingPages.push(page);
       else sendPageView(page);
@@ -75,7 +79,9 @@ export function createAnalyticsBootstrap(measurementId: string) {
       ...adsDenied, analytics_storage: "denied", region: ${JSON.stringify(optInRegions)}, wait_for_update: 500
     });
     gtag("set", { page_location: canonicalLocation(entryPath), page_referrer: entryReferrer });
-    gtag("set", { ads_data_redaction: true, url_passthrough: false });
+    gtag("set", {
+      ads_data_redaction: true, url_passthrough: false, send_page_view: false, cookie_domain: "none"
+    });
 
     let storage;
     let choice = null;
