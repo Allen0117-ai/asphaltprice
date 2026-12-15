@@ -354,7 +354,8 @@ export function AsphaltCalculator({ mode, defaultValues, className }: AsphaltCal
   // the one before the first keystroke, once per calculator mount.
   const reported = useRef(false);
   const edit = useRef<{ field: EventTarget; before: string; valid: boolean } | null>(null);
-  const resultKey = () => [estimate.tons, estimate.materialLow, scopedInstalledLow, estimate.customMaterialCost].join("|");
+  const resultKey = () =>
+    [estimate.tons, estimate.materialLow, estimate.materialHigh, scopedInstalledLow, scopedInstalledHigh, estimate.customMaterialCost].join("|");
   const defaultResult = useRef(resultKey());
 
   useEffect(() => {
