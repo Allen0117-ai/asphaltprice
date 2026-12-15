@@ -9,6 +9,7 @@ declare global {
       setChoice(choice: AnalyticsChoice): void;
       trackPageView(pathname: string): void;
       startMeasurement(): void;
+      trackEstimate(): boolean;
     };
   }
 }
@@ -107,6 +108,12 @@ export function createAnalyticsBootstrap(measurementId: string) {
       getChoice: () => choice,
       trackPageView,
       startMeasurement,
+      trackEstimate() {
+        // Never queue estimates or infer permission from regional defaults.
+        if (choice !== "accepted" || pendingPages || previousLocation !== canonicalLocation(window.location.pathname)) return false;
+        gtag("event", "estimate_completed", { send_to: measurementId });
+        return true;
+      },
       setChoice(nextChoice) {
         applyChoice(nextChoice);
         if (!isChoice(nextChoice)) return;

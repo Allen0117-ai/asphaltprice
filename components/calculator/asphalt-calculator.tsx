@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Calculator, CircleDollarSign, Copy, MapPin, Ruler, TriangleAlert } from "lucide-react";
 
@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RangeField } from "@/components/ui/range-field";
+import { analyticsConsentEvent } from "@/lib/analytics";
 import {
   clampNumber,
   computeAsphaltEstimate,
@@ -349,6 +350,45 @@ export function AsphaltCalculator({ mode, defaultValues, className }: AsphaltCal
   const wasteSliderMax = 25;
   const wasteSliderStep = 1;
 
+  // Live results have no submit button. Compare the committed result with
+  // the one before the first keystroke, once per calculator mount.
+  const reported = useRef(false);
+  const edit = useRef<{ field: EventTarget; before: string; valid: boolean } | null>(null);
+  const resultKey = () =>
+    [estimate.tons, estimate.materialLow, estimate.materialHigh, scopedInstalledLow, scopedInstalledHigh, estimate.customMaterialCost].join("|");
+  const defaultResult = useRef(resultKey());
+
+  useEffect(() => {
+    const cancelEdit = () => { edit.current = null; };
+    window.addEventListener(analyticsConsentEvent, cancelEdit);
+    return () => window.removeEventListener(analyticsConsentEvent, cancelEdit);
+  }, []);
+
+  function beginEdit(event: React.ChangeEvent<HTMLElement>) {
+    const field = event.target;
+    if (reported.current || !event.isTrusted || window.asphaltAnalytics?.getChoice() !== "accepted") return;
+    const valid = !(field instanceof HTMLInputElement) ||
+      (field.value !== "" && !field.validity.badInput && !field.validity.rangeOverflow && !field.validity.rangeUnderflow);
+    const before = edit.current?.field === field ? edit.current.before : resultKey();
+    edit.current = { field, before, valid };
+  }
+
+  function finishEdit(field: EventTarget) {
+    const pending = edit.current;
+    if (!pending || pending.field !== field) return;
+    edit.current = null;
+    const result = resultKey();
+    if (!pending.valid || result === pending.before || result === defaultResult.current || estimate.tons <= 0 ||
+        (customMaterialPriceInput !== "" && !customMaterialPricePerTon) ||
+        !Object.values(estimate).every(value => typeof value !== "number" || Number.isFinite(value))) return;
+    reported.current = window.asphaltAnalytics?.trackEstimate() ?? false;
+  }
+
+  useEffect(() => {
+    // A selection is complete as soon as React has rendered the new quote.
+    if (edit.current?.field instanceof HTMLSelectElement) finishEdit(edit.current.field);
+  });
+
   const setAreaFromInput = (value: string) => {
     const nextValue = Number(value);
     if (!Number.isFinite(nextValue) || nextValue <= 0) {
@@ -488,7 +528,16 @@ export function AsphaltCalculator({ mode, defaultValues, className }: AsphaltCal
   }, [estimate.tons, mode, scopedAsphaltInstalledHigh, scopedAsphaltInstalledLow, scopedInstalledHigh, scopedInstalledLow]);
 
   return (
-    <section id="calculator" className={cn("scroll-mt-24 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]", className)}>
+    <section
+      id="calculator"
+      onChangeCapture={beginEdit}
+      onBlur={(event) => finishEdit(event.target)}
+      onKeyUp={(event) => { if (event.key === "Enter") finishEdit(event.target); }}
+      onPointerUp={(event) => {
+        if (event.target instanceof HTMLInputElement && event.target.type === "range") finishEdit(event.target);
+      }}
+      className={cn("scroll-mt-24 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)]", className)}
+    >
       <Card className="relative overflow-hidden border-zinc-200 shadow-soft">
         <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
         <CardContent className="space-y-5 pt-6">
