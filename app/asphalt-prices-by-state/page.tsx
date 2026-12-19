@@ -399,6 +399,14 @@ export default function AsphaltPricesByStatePage() {
                 </Link>
                 .
               </p>
+              <p className="mt-3 text-sm leading-7 text-zinc-600">
+                For a small order,{" "}
+                <a href="#local-estimator" className="font-medium text-amber-800 underline underline-offset-4">
+                  estimate your tonnage
+                </a>
+                {" "}before calling the plant with your quantity and mix type. Ask about the minimum truckload and
+                whether the per-ton quote is for pickup at the plant (FOB) or delivery to your site.
+              </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {stateBuckets.map((bucket) => {
